@@ -25,4 +25,4 @@ A section of Tao's *Analysis I* is cited as **Ï„2.1**, the way legal code uses Â
 
 - `main` is always deployable. Work on a branch per piece of work (`tau2.1-peano`, `site/template`), merged through a PR once CI passes.
 - Commit at each verified step with a message that says what changed and why. Push in the same breath. No attribution footers.
-- Track work in GitHub Issues with one milestone per chapter. Session handoffs go in `docs/handoff/YYYY-MM-DD.md`, TL;DR first.
+- Track work in `ROADMAP.md`, not GitHub Issues. Decide in conversation, then just make the change.
