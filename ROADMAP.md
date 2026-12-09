@@ -4,11 +4,11 @@
 
 - [x] Repo, tenets (`AGENTS.md`), public on GitHub
 - [x] elan; fork `mathisto/analysis` cloned beside this repo
-- [ ] Companion builds (`lake exe cache get && lake build` in `../analysis`)
-- [ ] Site in `site/`: Verso blog genre (what lean-lang.org uses), Deliverator palette, Iosevka, τ section marks
-- [ ] First example page: the prelude, natural numbers from nothing (MyNat)
+- [x] Companion builds (`lake exe cache get && lake build` in `../analysis`, 2026-12-09)
+- [x] Site in `site/`: Verso blog genre (what lean-lang.org uses), Deliverator palette, Iosevka, τ section marks
+- [x] First example page: ∅1 Numbers from nothing (draft copy, awaiting Matt's approval)
 - [ ] Matt judges the feel
-- [ ] Deploy lean-from-zero.mattkelly.io the rust-ownership way (homelab `2026-11-18-rust-ownership-site.md`)
+- [ ] Deploy lean-from-zero.mattkelly.io, after Matt approves the page (tenet 5); drop `noindex` at launch; the rust-ownership way (homelab `2026-11-18-rust-ownership-site.md`)
 
 ## Next: koans
 

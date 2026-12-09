@@ -21,6 +21,10 @@ A section of Tao's *Analysis I* is cited as **τ2.1**, the way legal code uses �
 2. He fills the `sorry`s in the fork, one commit per exercise saying what was proved.
 3. When the section is done, draft its page from his readings and surprises; he approves; it ships.
 
+## Site
+
+Build with `cd site && lake build && lake exe build-site --output _out`. A failing Lean block or a `leanOutput` that differs from Lean's real output fails the build. Page titles carry their mark: `#doc (Page) "τ2.1 The Peano axioms"`; the template sets the mark large. Add a page to `path` in `site/LeanFromZero/Path.lean` and to `Main.lean`.
+
 ## Git
 
 - `main` is always deployable. Work on a branch per piece of work (`tau2.1-peano`, `site/template`), merged through a PR once CI passes.
