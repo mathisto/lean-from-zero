@@ -1,0 +1,27 @@
+/* Exhibit stories keep one rhythm; engines, artwork and notation stay application-owned. */
+.dv-prose{font:400 var(--dv-reading-size,18px)/1.65 var(--dv-reading-font);color:var(--dv-text);min-inline-size:0;max-inline-size:var(--dv-reading-measure,70ch);overflow-wrap:anywhere}
+.dv-prose :where(p,ul,ol,dl){margin-block:0}
+.dv-prose>:where(p,ul,ol,dl,a,dv-project-peek)+:where(p,ul,ol,dl,a,dv-project-peek){margin-block-start:var(--dv-space-4)}
+.dv-prose p,.dv-prose li{font:inherit;color:inherit;margin-block:0}
+.dv-prose p+p{margin-block-start:var(--dv-space-4)}
+.dv-prose .dv-prose-lead{font-size:20px;line-height:1.5}
+.dv-prose .dv-prose-secondary{font-size:14px;line-height:1.5;color:var(--dv-secondary)}
+.dv-inline-link-icon{display:inline-block;width:.8em;height:.8em;margin-inline-start:.2em;vertical-align:-.05em;fill:currentColor;stroke:none;pointer-events:none}
+dv-project-peek{display:block;min-inline-size:0}
+.dv-project-peek{min-inline-size:0}
+.dv-project-peek summary{display:flex;align-items:center;gap:var(--dv-space-2);width:fit-content;min-height:var(--dv-target);cursor:pointer;list-style:none;color:var(--dv-link);font:400 var(--dv-control-font-size)/1.5 var(--dv-font);border-radius:var(--dv-control-radius);transition:color var(--dv-ink-duration) var(--dv-motion-curve)}
+.dv-project-peek summary::-webkit-details-marker{display:none}
+.dv-project-peek summary svg{width:18px;height:18px;flex:none;fill:currentColor;transition:transform var(--dv-feedback-duration) var(--dv-motion-curve)}
+.dv-project-peek[open]>summary svg{transform:rotate(180deg)}
+.dv-project-peek summary:hover,.dv-project-peek summary:focus-visible{color:var(--dv-link-hover)}
+.dv-project-peek summary:focus-visible{outline:2px solid var(--dv-focus);outline-offset:3px}
+.dv-peek-content{padding-block-start:var(--dv-space-3)}
+.dv-peek-content img{display:block;inline-size:100%;block-size:auto}
+.dv-peek-content .dv-action-link{margin-block-start:var(--dv-space-2)}
+/* Acknowledge a user-selected rule at its actual code location. */
+@keyframes dv-rule-ack{from{background-color:color-mix(in srgb,var(--dv-selection) 22%,var(--dv-code-surface))}to{background-color:color-mix(in srgb,var(--dv-selection) 9%,var(--dv-code-surface))}}
+.dv-code-study[data-feedback=changed] .dv-code-line[data-selected=true]{animation:dv-rule-ack var(--dv-boundary-duration) var(--dv-motion-curve)}
+@media(prefers-reduced-motion:reduce){.dv-project-peek summary,.dv-project-peek summary svg{transition:none}.dv-code-study[data-feedback=changed] .dv-code-line[data-selected=true]{animation:none}}
+html[data-motion=off] .dv-project-peek summary,html[data-motion=off] .dv-project-peek summary svg{transition:none}
+html[data-motion=off] .dv-code-study[data-feedback=changed] .dv-code-line[data-selected=true]{animation:none}
+@media(forced-colors:active){.dv-project-peek summary{color:LinkText}.dv-project-peek summary:focus-visible{outline-color:Highlight}}

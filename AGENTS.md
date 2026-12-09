@@ -1,6 +1,6 @@
 # Lean From Zero
 
-Matt is learning mathematics from its foundations in Lean 4, working through Terence Tao's *Analysis I* and its Lean companion, in public. This repo holds his study notes and the explainer site at **lean-from-zero.mattkelly.io**. The study plan is `README.md`. His proofs live in a separate fork, `~/projects/analysis` (`mathisto/analysis`, with `upstream` set to `teorth/analysis`).
+Matt is learning mathematics from its foundations in Lean 4, working through Terence Tao's Analysis I and its Lean companion, in public. This repo holds his study notes and the explainer site at `lean-from-zero.mattkelly.io`. The study plan is `README.md`. His proofs live in a separate fork, `~/projects/analysis` (`mathisto/analysis`, with `upstream` set to `teorth/analysis`).
 
 ## Tenets
 
@@ -13,7 +13,7 @@ Matt is learning mathematics from its foundations in Lean 4, working through Ter
 
 ## τ notation
 
-A section of Tao's *Analysis I* is cited as **τ2.1**, the way legal code uses §. In titles the τ mark is set large in the heading face. Write it as `τ2.1` in source and prose; never "Section 2.1" or "Tao 2.1".
+A section of Tao's Analysis I is cited as **τ2.1**, the way legal code uses §. In titles the τ mark is set large in the heading face. Write it as `τ2.1` in source and prose; never "Section 2.1" or "Tao 2.1".
 
 ## Workflow per τ section
 
@@ -23,7 +23,7 @@ A section of Tao's *Analysis I* is cited as **τ2.1**, the way legal code uses �
 
 ## Site
 
-Build with `cd site && lake build && lake exe build-site --output _out`. A failing Lean block or a `leanOutput` that differs from Lean's real output fails the build. Page titles carry their mark: `#doc (Page) "τ2.1 The Peano axioms"`; the template sets the mark large. Add a page to `path` in `site/LeanFromZero/Path.lean` and to `Main.lean`.
+Build with `cd site && lake build && lake exe build-site --output _out`. A failing Lean block or a `leanOutput` that differs from Lean's real output fails the build. Page titles carry their mark: `#doc (Page) "τ2.1 The Peano axioms"`; the template sets the mark large. Pages live in `site/LeanFromZero/Pages/`; add each to `path` in `site/LeanFromZero/Path.lean` and to `Main.lean`.
 
 ## Git
 

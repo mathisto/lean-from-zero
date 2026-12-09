@@ -1,6 +1,6 @@
-# Lean From Zero: Math From the Ground Up
+# Lean From Zero: math from the ground up
 
-The goal: learn mathematics from its foundations using Lean 4, reading every definition and statement formally, building toward real analysis with Terence Tao's *Analysis I* and its official Lean companion. Work in public like Dan Abramov's fork. Over time, build a small Lean tool (`#explain`) that renders statements into traceable English, as both a learning aid and an answer key.
+The goal: learn mathematics from its foundations using Lean 4, reading every definition and statement formally, building toward real analysis with Terence Tao's Analysis I and its official Lean companion. Work in public like Dan Abramov's fork. Over time, build a small Lean tool (`#explain`) that renders statements into traceable English, as both a learning aid and an answer key.
 
 Two skills grow together:
 
@@ -11,11 +11,11 @@ Two skills grow together:
 
 ## Core principles
 
-**The statement is what humans must check; the kernel checks the proof.** A proof is correct if Lean accepts it. Whether it proves the *right thing* depends entirely on the statement (the part after `theorem name :` and before `:=`). Spec vs implementation: the kernel is a perfect test suite against a spec it can't judge.
+**The statement is what humans must check; the kernel checks the proof.** A proof is correct if Lean accepts it. Whether it proves the right thing depends entirely on the statement (the part after `theorem name :` and before `:=`). Spec vs implementation: the kernel is a perfect test suite against a spec it can't judge.
 
 **Read before you prove.** For every statement: write an English reading first, then check it against the elaborated form, then prove.
 
-**Lean definitions are engineering decisions.** When a naive definition and Mathlib's differ, ask *why they chose theirs*. That's where the design reasoning lives.
+**Lean definitions are engineering decisions.** When a naive definition and Mathlib's differ, ask why they chose theirs. That's where the design reasoning lives.
 
 **Rigor is not intuition.** Lean tells you what's true, rarely why it's natural. Keep the book and a pencil alongside.
 
@@ -45,7 +45,7 @@ analysis/                  <- fork of teorth/analysis (solutions go here)
 
 ## Phase 0: Setup
 
-1. Install VS Code and the official **Lean 4** extension. Its setup guide installs `elan` (the toolchain manager, rustup/rbenv-shaped). If you prefer the CLI route, follow the install page on lean-lang.org.
+1. Install VS Code and the official **Lean 4** extension. Its setup guide installs `elan` (the toolchain manager, rustup/rbenv-shaped). If you prefer the CLI route, follow the install page on `lean-lang.org`.
 2. Fork https://github.com/teorth/analysis on GitHub, then:
 
    ```bash
@@ -108,7 +108,7 @@ end MyNat
 
 Why `rfl` works for `add_zero` but not `zero_add`: `add` recurses on its second argument, so `n + zero` computes and `zero + n` is stuck when `n` is a variable. Definitional vs propositional equality, in one example.
 
-Peano's axioms are not assumed here. They're theorems that fall out of the inductive definition. The recursor that Lean generates for `MyNat` *is* induction.
+Peano's axioms are not assumed here. They're theorems that fall out of the inductive definition. The recursor that Lean generates for `MyNat` is induction.
 
 **First reading exercise.** Translate both to English. Which is true?
 
@@ -138,7 +138,7 @@ Design note: Tao uses textbook definitions at first, then transitions to Mathlib
 
 Rough arc:
 
-| Chapter | Content | What you're really learning |
+| Chapter | Content | What you're learning |
 |---|---|---|
 | 2 | Natural numbers (Peano axioms, addition, multiplication) | Inductive types, recursion = induction |
 | 3 | Set theory (sets, functions, images, cardinality) | How Lean models sets vs types |
@@ -170,7 +170,7 @@ set_option pp.all true           -- show everything (ugly, honest)
 #print axioms foo   -- which axioms the proof depends on
 ```
 
-Hovering over anything in VS Code shows its type and docs. The infoview's goal panel is where you actually learn to read: click through proofs line by line and watch the goal change.
+Hovering over anything in VS Code shows its type and docs. The infoview's goal panel is where you learn to read: click through proofs line by line and watch the goal change.
 
 ---
 
@@ -201,7 +201,7 @@ When reading any statement, check:
 - **Coercions.** `↑n` might mean "n viewed as a real." Whether a cast happens changes the claim.
 - **Junk values.** In Lean, `5 - 7 = 0` on `Nat`, and `1 / 0 = 0`. A statement can be true for silly reasons.
 - **Definitions behind names.** `RiemannHypothesis` is just a name. What does it unfold to? Use `#print`.
-- **Weakened claims.** "For some" where the source says "for all," a narrower domain, a dropped hypothesis that was actually needed elsewhere.
+- **Weakened claims.** "For some" where the source says "for all," a narrower domain, a dropped hypothesis that was needed elsewhere.
 
 ---
 
@@ -216,7 +216,7 @@ A Lean-side metaprogram that renders a statement into English with every clause 
 1. **Connectives and quantifiers.** `#explain foo` looks up the constant (`getConstInfo`), opens binders (`forallTelescope`), pattern-matches the body (`And`, `Or`, `Not`, `Iff`, `Eq`, `Exists`, implications), prints English via `logInfo` with each clause tagged by the rule that produced it. Write a custom `Expr` walker rather than hooking Lean's delaborator: more code, but every output line traces to a rule you wrote.
 2. **Binders and typeclasses.** Implicit arguments, instance binders (`[Field α]` → "for any field α"), visible coercions.
 3. **Rule registry.** An `@[english]` attribute so adding a concept means adding a rule, not editing the walker.
-4. **Definition unfolding.** Recursively render every non-core definition the statement depends on, depth-limited. This is the phase that actually catches misformalizations.
+4. **Definition unfolding.** Recursively render every non-core definition the statement depends on, depth-limited. This is the phase that catches misformalizations.
 
 Prior art to study: Kyle Miller and Patrick Massot's "Informal Lean" prototype (Lean module in, interactive HTML out, extension-based concept rules, principle: output may be clunky but never wrong). Kyle Miller's ICERM 2025 talk slides: https://kmill.github.io/informalization/icerm_talk.pdf
 
@@ -229,21 +229,21 @@ Learning resource for this phase: the "Metaprogramming in Lean 4" book (search f
 **Primary**
 - Tao's Lean companion: https://github.com/teorth/analysis
 - Tao's announcement post: search "A Lean companion to Analysis I" on Terence Tao's blog (May 31, 2025)
-- *Analysis I*, Terence Tao (the book itself)
+- Analysis I, Terence Tao (the book itself)
 
 **Learning Lean**
 - Natural Number Game: https://adam.math.hhu.de
 - Lean playground: https://live.lean-lang.org
-- *Mathematics in Lean*: https://leanprover-community.github.io/mathematics_in_lean
-- *Theorem Proving in Lean 4*: on lean-lang.org
-- *The Mechanics of Proof* (Heather Macbeth): https://hrmacbeth.github.io/math2001
+- Mathematics in Lean: https://leanprover-community.github.io/mathematics_in_lean
+- Theorem Proving in Lean 4: on `lean-lang.org`
+- The Mechanics of Proof (Heather Macbeth): https://hrmacbeth.github.io/math2001
 
 **Community**
 - Lean Zulip: https://leanprover.zulipchat.com (there's an "Analysis I" stream; Tao participates)
 - Dan Abramov's solutions fork: https://github.com/gaearon/analysis-solutions
 
 **Background reading (the motives thread)**
-- Yuri Manin, *Forgotten Motives: the Varieties of Scientific Experience*: https://arxiv.org/abs/1402.2155
+- Yuri Manin, Forgotten Motives: the Varieties of Scientific Experience: https://arxiv.org/abs/1402.2155
 - Grothendieck, "Standard Conjectures on Algebraic Cycles" (1969), PDF linked from https://ncatlab.org/nlab/show/standard+conjectures
 - James Milne, survey on the Riemann hypothesis over finite fields: https://arxiv.org/abs/1509.00797
 

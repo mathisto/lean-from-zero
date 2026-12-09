@@ -1,3 +1,3 @@
 import LeanFromZero.Path
-import LeanFromZero.Front
-import LeanFromZero.NumbersFromNothing
+import LeanFromZero.Pages.Front
+import LeanFromZero.Pages.NumbersFromNothing

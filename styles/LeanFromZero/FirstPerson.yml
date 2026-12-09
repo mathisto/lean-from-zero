@@ -1,0 +1,11 @@
+# Deliverator.FirstPerson, plus one exception: the I in the title "Analysis I".
+extends: existence
+message: "First-person singular ('%s'). Prefer 'we' or name the subject."
+link: https://github.com/mathisto/the-deliverator/blob/main/docs/prose.md#first-person
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<!Analysis )\bI\b(?!/)'
+  - '\b(me|my|mine|myself)\b'
+  - '\b(Me|My|Mine|Myself)\b'
