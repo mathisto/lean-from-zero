@@ -27,6 +27,6 @@ Build with `cd site && lake build && lake exe build-site --output _out`. A faili
 
 ## Git
 
-- `main` is always deployable. Work on a branch per piece of work (`tau2.1-peano`, `site/template`), merged through a PR once CI passes.
+- `main` always builds. Commit straight to it; branch only for work that spans sessions.
 - Commit at each verified step with a message that says what changed and why. Push in the same breath. No attribution footers.
 - Track work in `ROADMAP.md`, not GitHub Issues. Decide in conversation, then just make the change.
