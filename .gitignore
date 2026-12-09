@@ -1,0 +1,4 @@
+.DS_Store
+.lake/
+/site/_out/
+node_modules/
