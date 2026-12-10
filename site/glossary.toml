@@ -134,3 +134,57 @@ Lean checks proofs on its own; whether a statement says what the book means is f
 """
 see = "reading-lean/#statements-are-types"
 asked = "2026-12-10"
+
+[recursion]
+term = "recursion, recurses"
+match = ["recursion", "recurses", "recursive", "recursively"]
+body = """
+Defining a function in terms of itself on smaller inputs. \
+On the natural numbers, say what the function does at 0, then say what it does at succ n using its value at n; because every number is built from 0 by finitely many successors, that covers every number. \
+Lean accepts a recursive definition only once it can see the recursion ends.
+"""
+see = "numbers-from-nothing/#addition"
+asked = "2026-12-10"
+
+[argument]
+term = "argument"
+match = ["arguments", "argument"]
+body = """
+A value handed to a function. \
+In Lean you write the arguments after the function, separated by spaces, as double 5 or add m n. \
+Arguments in curly braces are implicit, so Lean works them out from the others and you never write them.
+"""
+see = "reading-lean/#functions"
+asked = "2026-12-10"
+
+[compute]
+term = "compute"
+match = ["compute", "computes", "computed", "computation"]
+body = """
+To work out a value by running the definitions; #eval does it on request. \
+Lean can also compute inside a proof: rfl proves an equation whose two sides compute to the same term. \
+It only gets as far as the definitions allow, so zero + n is stuck while n is an unknown variable.
+"""
+see = "numbers-from-nothing/#addition"
+asked = "2026-12-10"
+
+[term]
+term = "term"
+match = ["terms", "term"]
+body = """
+Any expression Lean can give a type to, from a number such as 3 to a whole proof. \
+Lean's documentation says term where a programmer would say expression, and every term has exactly one type.
+"""
+see = "reading-lean/#every-term-has-a-type"
+asked = "2026-12-10"
+
+[axiom]
+term = "axiom"
+match = ["axioms", "axiom"]
+body = """
+A statement accepted without proof, as a starting point. \
+τ2.1 opens with Peano's five axioms about the natural numbers, and everything after is proved from them. \
+The companion builds the numbers as an inductive type, which turns those axioms into theorems Lean can prove; #print axioms shows what a proof still assumes.
+"""
+see = "tau/Analysis/Section_2_1/"
+asked = "2026-12-10"
