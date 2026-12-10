@@ -1,5 +1,6 @@
 import VersoBlog
 import Analysis.Section_2_1
+import Analysis.Section_5_3
 import LeanFromZero.Path
 open Verso Genre Blog
 open LeanFromZero
@@ -267,6 +268,58 @@ noncomputable def pick (s : Set ℕ) (h : s.Nonempty) : ℕ := h.some
 An `abbrev` is a definition that Lean unfolds whenever it needs to, so `Pair` and `ℕ × ℕ` are interchangeable.
 `@[simp]` adds a theorem to the lemmas `simp` rewrites with.
 `noncomputable` marks a definition that Lean accepts but cannot run: `pick` names an element of a nonempty set without saying how to find it.
+
+# Junk values
+
+```lean primer (name := junkDiv)
+#eval (1 : ℚ) / 0
+```
+
+```leanOutput junkDiv
+0
+```
+
+```lean primer (name := junkSub)
+#eval (5 : ℕ) - 7
+```
+
+```leanOutput junkSub
+0
+```
+
+A Lean function must return a value for every input of its type, including inputs where the mathematics leaves it undefined.
+Division by zero returns 0, and subtraction on ℕ stops at 0.
+These values are filler, sometimes called junk: no useful theorem is about them, because the theorems that matter carry a hypothesis that rules them out.
+
+```lean primer (name := divSelf)
+#check @div_self
+```
+
+```leanOutput divSelf
+@div_self : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀] {a : G₀}, a ≠ 0 → a / a = 1
+```
+
+Read it as "for any nonzero `a`, `a / a = 1`".
+The condition that the book puts in the definition, "division is defined when the divisor is not zero", sits in the theorem instead.
+Lean prefers this to the alternative, a division that demands a proof of `b ≠ 0` at every use: rewriting `b` into an equal term would then mean carrying that proof along, and simple algebra turns into bookkeeping.
+
+The companion does the same in τ5.3.
+A real number there is the formal limit `LIM a` of a Cauchy sequence of rationals: a sequence whose terms eventually stay within any tolerance of each other, such as 1, 1.4, 1.41, 1.414, ….
+The sequence 0, 1, 0, 1, … is not Cauchy, and the book never writes its limit.
+The companion's `LIM` accepts every sequence and returns 0 for one that is not Cauchy, so each theorem about `LIM a` assumes that `a` is Cauchy:
+
+```lean primer (name := limDef)
+#check @Chapter5.LIM_def
+```
+
+```leanOutput limDef
+@Chapter5.LIM_def : ∀ {a : ℕ → ℚ} (ha : (↑a).IsCauchy), Chapter5.LIM a = ⟦Chapter5.CauchySequence.mk' ha⟧
+```
+
+Junk values matter when reading a statement.
+Lean checks a statement that is true only because of a junk value as readily as any other.
+When a statement divides, subtracts on ℕ or takes a `LIM`, look for the hypothesis that rules out the junk case.
+Kevin Buzzard's [FAQ on division by zero](https://xenaproject.wordpress.com/2020/07/05/division-by-zero-in-type-theory-a-faq/) covers the design in more depth.
 
 # A statement from τ2.1
 
