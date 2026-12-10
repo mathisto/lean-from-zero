@@ -49,7 +49,7 @@ pre.lean-output.error { border-color: color-mix(in srgb, var(--dv-danger) 60%, v
 .hl.lean .tactic-state { margin: var(--dv-space-2) 0; padding: var(--dv-space-2) var(--dv-space-3); border: 1px solid var(--dv-rule); border-radius: var(--dv-control-radius); }
 .tippy-box { background: var(--dv-hover) !important; color: var(--dv-text) !important; border: 1px solid var(--dv-rule); }
 .tippy-arrow { color: var(--dv-hover) !important; }
-.tippy-box, .tippy-box *, .hl.lean .tactic-state, .hl.lean .tactic-state * { font-family: var(--dv-code); }
+.tippy-box:not([data-theme~="lfz"]), .tippy-box:not([data-theme~="lfz"]) *, .hl.lean .tactic-state, .hl.lean .tactic-state * { font-family: var(--dv-code); }
 
 /* The answer to an exercise: the library's project peek, opened by the reader. */
 .peek-body { display: grid; gap: var(--dv-space-4); padding-block-start: var(--dv-space-3); }
@@ -60,11 +60,11 @@ pre.lean-output.error { border-color: color-mix(in srgb, var(--dv-danger) 60%, v
 .stops { list-style: none; margin: 0; padding: 0; }
 .stop { border-top: 1px solid var(--dv-rule); }
 .stop:last-child { border-bottom: 1px solid var(--dv-rule); }
-.stop > a, .stop > span { display: grid; grid-template-columns: 6ch 1fr; align-items: baseline; gap: var(--dv-space-4); min-block-size: 52px; padding: var(--dv-space-3) var(--dv-space-1); color: var(--dv-text); text-decoration: none; }
+.stop > a { display: grid; grid-template-columns: 6ch 1fr; align-items: baseline; gap: var(--dv-space-4); min-block-size: 52px; padding: var(--dv-space-3) var(--dv-space-1); color: var(--dv-text); text-decoration: none; }
 .stop .mark { font-size: 22px; }
 .stop > a:hover .name { color: var(--dv-link-hover); }
-.stop > span { color: var(--dv-secondary); }
-.stop > span .sigil { color: var(--dv-secondary); }
+/* Tao's text only, no notes from us yet: quieter, still a link. */
+.stop.companion > a, .stop.companion .sigil { color: var(--dv-secondary); }
 
 @media (max-width: 480px) {
   .site-bar, .site-foot { padding-inline: var(--dv-space-4); }

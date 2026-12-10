@@ -41,17 +41,4 @@ a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid
 .mark { display: block; font-family: var(--dv-heading-font); font-size: clamp(56px, 12vw, 96px); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--dv-text); }
 .mark .sigil { color: var(--dv-identity); }
 
-/* Links our layer adds into Tao's prose: a label points at its declaration, a glossary
-   term at the page that teaches it. Dotted, so they read as "more here", not as Tao's links. */
-a.tau-ref, a.gloss { color: inherit; text-decoration: underline dotted var(--dv-secondary); text-decoration-thickness: 1px; text-underline-offset: .22em; }
-a.tau-ref:hover, a.gloss:hover { color: var(--dv-link-hover); text-decoration-color: currentColor; }
-
-/* Hover cards. */
-.tippy-box[data-theme~="lfz"] { background: var(--dv-surface); color: var(--dv-text); border: 1px solid var(--dv-rule); border-radius: var(--dv-panel-radius); font: 400 15px/1.55 var(--dv-reading-font); }
-.tippy-box[data-theme~="lfz"] > .tippy-arrow { color: var(--dv-surface); }
-.tippy-box[data-theme~="lfz"] .tippy-content { padding: var(--dv-space-3) var(--dv-space-4); }
-.tippy-box[data-theme~="lfz"] .tip-label { margin: 0 0 var(--dv-space-2); font-family: var(--dv-heading-font); color: var(--dv-text); }
-.tippy-box[data-theme~="lfz"] p { margin: 0; }
-.tippy-box[data-theme~="lfz"] code.block { display: block; margin-top: var(--dv-space-2); padding: var(--dv-space-2) var(--dv-space-3); background: var(--dv-code-surface); border-radius: var(--dv-control-radius); font: 14px/1.5 var(--dv-code); white-space: pre-wrap; }
-
 .tau-credit { margin: var(--dv-space-2) 0 var(--dv-space-4); color: var(--dv-secondary); font-size: 15px; }

@@ -2,12 +2,13 @@
 """Put our layer on Tao's companion pages.
 
 Copies the literate site that `lake build @Analysis:literateHtml` produced into
-_out/tau/, then, on every page:
+_out/tau/, then, in the prose of every page, Tao's and ours:
   - links each mention of a label ("Axiom 2.3", "Proposition 2.1.16") in Tao's
     prose to the declaration it labels, with a hover card showing its statement;
   - links the first mention of each glossary term (glossary.toml) to where the
     site teaches it, with the definition on hover;
-  - adds the τ mark to section titles and loads our skin (tau.css, tau.js).
+  - links each τ mark ("τ2.1") in our prose to that section's page;
+  - on Tao's pages, adds the τ mark and a credit line to the title and loads our skin.
 Tao's own text and code are never edited; everything added is a link, a card
 template or a stylesheet. Stdlib only.
 
@@ -22,7 +23,8 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
 SRC = SITE / ".lake/packages/Analysis/.lake/build/literate-html"
-DST = SITE / "_out/tau"
+OUT = SITE / "_out"
+DST = OUT / "tau"
 
 KINDS = r"Axiom|Assumption|Definition|Proposition|Lemma|Theorem|Corollary|Exercise|Example|Remark"
 LABEL = re.compile(rf"\b({KINDS})\s+(\d+(?:\.\d+)+)")
@@ -88,56 +90,77 @@ def index_labels(pages):
     return idx
 
 
-def wrap_prose(h, labels, gloss, page_key_self):
-    """Rewrite text inside Tao's prose blocks only; never inside code or links."""
+def tao_blocks(h):
+    """Tao's prose: the verso-text divs, never his code boxes."""
+    for m in re.finditer(r'<div class="verso-text[^"]*"[^>]*>', h):
+        yield m.end(), div_end(h, m.start()) - len("</div>")
+
+
+def our_blocks(h):
+    """Our prose: paragraphs and list items inside the article, never headings or code."""
+    a, b = h.find('<article'), h.find('</article>')
+    for m in re.finditer(r"<(p|li)\b[^>]*>", h[a:b] if a >= 0 else ""):
+        start = a + m.end()
+        stop = re.compile(r"</p>" if m.group(1) == "p" else r"</li>|<ul\b|<ol\b|<p\b")
+        yield start, stop.search(h, start).start()
+
+
+def wrap_prose(h, ctx, blocks):
+    """Rewrite the text of each prose block; never inside code or links."""
     used = set()
     out, pos = [], 0
-    for m in re.finditer(r'<div class="verso-text[^"]*"[^>]*>', h):
-        if m.start() < pos:
+    for start, end in blocks(h):
+        if start < pos:
             continue
-        end = div_end(h, m.start())
-        out.append(h[pos:m.end()])
-        block = h[m.end():end]
-        own = None
-        t0 = re.sub(r"<[^>]+>", "", block).strip()
-        lm = LABEL.match(t0)
-        if lm:
-            own = key(*lm.groups())
+        out.append(h[pos:start])
+        block = h[start:end]
+        lm = LABEL.match(re.sub(r"<[^>]+>", "", block).strip())
+        own = key(*lm.groups()) if lm else None
         parts = re.split(r"(<[^>]+>)", block)
         skip = 0
         for i, p in enumerate(parts):
             if p.startswith("<"):
-                if re.match(r"<(code|a)\b", p):
+                if re.match(r"<(code|a|pre)\b", p):
                     skip += 1
-                elif re.match(r"</(code|a)>", p):
+                elif re.match(r"</(code|a|pre)>", p):
                     skip = max(0, skip - 1)
                 continue
             if skip or not p:
                 continue
-            parts[i] = link_text(p, labels, gloss, used, own)
+            parts[i] = link_text(p, ctx, used, own)
         out.append("".join(parts))
         pos = end
     out.append(h[pos:])
     return "".join(out), used
 
 
-def link_text(t, labels, gloss, used, own):
+TAU = re.compile(r"τ(\d+)\.(\d+)")
+
+
+def link_text(t, ctx, used, own):
+    """ctx: labels, gloss, sections (τ pages that exist), to_tau and to_root (link prefixes)."""
     def lab(m):
         k = key(m.group(1), m.group(2))
-        if k == own or k not in labels:
+        if k == own or k not in ctx["labels"]:
             return m.group(0)
         used.add(("ref", k))
-        return (f'<a class="tau-ref" href="{labels[k][0]["href"]}" '
+        return (f'<a class="tau-ref" href="{ctx["to_tau"]}{ctx["labels"][k][0]["href"]}" '
                 f'data-tip="ref-{slug(k)}">{m.group(0)}</a>')
-    t = LABEL.sub(lab, t)
-    for gk, g in gloss.items():
+
+    def sec(m):
+        href = f"Analysis/Section_{m.group(1)}_{m.group(2)}/"
+        if href not in ctx["sections"]:
+            return m.group(0)
+        return f'<a class="tau-ref" href="{ctx["to_tau"]}{href}">{m.group(0)}</a>'
+    t = TAU.sub(sec, LABEL.sub(lab, t))
+    for gk, g in ctx["gloss"].items():
         if ("gloss", gk) in used:
             continue
         for phrase in sorted(g["match"], key=len, reverse=True):
             pm = re.search(rf"(?<![\w-]){re.escape(phrase)}(?![\w-])", t, re.I)
             if pm and "<a " not in t[max(0, pm.start() - 200):pm.start()].split("</a>")[-1]:
                 used.add(("gloss", gk))
-                a = (f'<a class="gloss" href="../{g["see"]}" data-tip="gloss-{gk}">'
+                a = (f'<a class="gloss" href="{ctx["to_root"]}{g["see"]}" data-tip="gloss-{gk}">'
                      f"{pm.group(0)}</a>")
                 t = t[:pm.start()] + a + t[pm.end():]
                 break
@@ -188,19 +211,33 @@ def main():
     pages = {p.relative_to(DST): p.read_text(encoding="utf-8")
              for p in DST.rglob("index.html") if "search" not in p.parts}
     labels = index_labels(pages)
+    sections = {rel.parent.as_posix() + "/" for rel in pages}
+    ctx = {"labels": labels, "gloss": gloss, "sections": sections}
+
+    # Tao's pages: base href is /tau/.
     head = ('<link rel="stylesheet" href="../static/deliverator/signal.css"/>'
             '<link rel="stylesheet" href="../static/deliverator/tokens.css"/>'
             '<link rel="stylesheet" href="../static/tau.css"/>'
-            '<script src="../static/tau.js" defer="defer"></script></head>')
+            '<script src="../static/hovers.js" defer="defer"></script></head>')
     refs = 0
     for rel, h in pages.items():
-        h, used = wrap_prose(h, labels, gloss, None)
+        h, used = wrap_prose(h, ctx | {"to_tau": "", "to_root": "../"}, tao_blocks)
         refs += sum(1 for u in used if u[0] == "ref")
         h = tau_mark(h, rel)
         h = h.replace("</head>", head, 1)
         h = h.replace("</body>", f'<div hidden="hidden">{templates(used, labels, gloss)}</div></body>', 1)
         (DST / rel).write_text(h, encoding="utf-8")
     print(f"tau: {len(pages)} pages, {len(labels)} labels indexed, {refs} label links")
+
+    # Our pages: base href is the site root.
+    ours = [p for p in OUT.rglob("index.html") if not p.relative_to(OUT).parts[0].startswith(("tau", "-", "static"))]
+    for p in ours:
+        h = p.read_text(encoding="utf-8")
+        h, used = wrap_prose(h, ctx | {"to_tau": "tau/", "to_root": ""}, our_blocks)
+        h = h.replace("</head>", '<script src="static/hovers.js" defer="defer"></script></head>', 1)
+        h = h.replace("</body>", f'<div hidden="hidden">{templates(used, labels, gloss)}</div></body>', 1)
+        p.write_text(h, encoding="utf-8")
+        print(f"{p.relative_to(OUT).parent.as_posix() or '/'}: {', '.join(sorted(k for _, k in used)) or 'no links'}")
 
 
 def selftest():
@@ -212,10 +249,17 @@ def selftest():
     idx = index_labels({Path("Analysis/S/index.html"): page})
     assert list(idx) == ["Axiom 2.3"] and idx["Axiom 2.3"][0]["href"] == "Analysis/S/#X", idx
     g = {"inductive-type": {"term": "inductive type", "match": ["inductive type"], "body": "b", "see": "x/"}}
-    out, used = wrap_prose(page, idx, g, None)
+    ctx = {"labels": idx, "gloss": g, "sections": {"Analysis/Section_2_1/"}, "to_tau": "", "to_root": "../"}
+    out, used = wrap_prose(page, ctx, tao_blocks)
     assert out.count('class="tau-ref"') == 1, out        # own label and code are left alone
     assert "<code>Axiom 2.3</code>" in out
     assert out.count('class="gloss"') == 1 and ("gloss", "inductive-type") in used
+    ours = ('<h2>τ2.1</h2><article><p>Before τ2.1 and τ9.9, an inductive type and an '
+            'inductive type.</p><pre>τ2.1</pre><ul><li>By Axiom 2.3<ul><li>x</li></ul></li></ul></article>')
+    out, used = wrap_prose(ours, ctx | {"to_tau": "tau/", "to_root": ""}, our_blocks)
+    assert out.count('href="tau/Analysis/Section_2_1/"') == 1, out  # not the heading, not code; τ9.9 has no page
+    assert out.count('class="gloss"') == 1 and 'href="x/"' in out   # first mention only
+    assert 'href="tau/Analysis/S/#X"' in out                        # a label cited in our list
     print("selftest ok")
 
 

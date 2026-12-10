@@ -58,3 +58,25 @@ From that list Lean derives induction, to prove a statement for every value, and
 """
 see = "reading-lean/#new-types"
 asked = "2026-12-09"
+
+[natural-number]
+term = "natural number"
+match = ["natural numbers", "natural number"]
+body = """
+The counting numbers 0, 1, 2, 3, …, starting from 0 in both Tao's book and Lean. \
+τ2.1 does not take them for granted: it lists the properties they must have, Peano's axioms, and the companion builds them as an inductive type with a zero and a successor. \
+Lean's own type of them is ℕ, also written Nat.
+"""
+see = "numbers-from-nothing/#the-definition"
+asked = "2026-12-09"
+
+[proof]
+term = "proof, prove"
+match = ["proof", "proofs", "prove", "proves", "proved", "proving"]
+body = """
+An argument that a statement follows from the axioms, the definitions and results already proved. \
+In Lean a proof is a value whose type is the statement, and Lean's kernel checks it: a file that compiles without sorry has proved what it states. \
+Whether the statement says what you meant is beyond any checker; a reader has to compare it with the book.
+"""
+see = "reading-lean/#statements-are-types"
+asked = "2026-12-09"

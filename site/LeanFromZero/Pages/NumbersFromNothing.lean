@@ -12,6 +12,10 @@ Hover over a name to see its type, and click a tactic to see the goal it leaves.
 ```
 
 # The definition
+%%%
+htmlId := "the-definition"
+%%%
+
 
 ```lean nat
 inductive MyNat where
@@ -24,6 +28,10 @@ A `MyNat` is either `zero` or `succ n` for some `MyNat` `n`, and Lean allows no 
 Induction follows from that: to prove a statement about every `MyNat`, prove it for `zero`, then prove that it carries from any `n` to `succ n`.
 
 # Addition
+%%%
+htmlId := "addition"
+%%%
+
 
 ```lean nat
 open MyNat
@@ -74,6 +82,10 @@ Lean calls the first kind of equality definitional, because both sides compute t
 The second kind needs a proof and is called propositional.
 
 # Checking the statement
+%%%
+htmlId := "checking-the-statement"
+%%%
+
 
 Lean has checked the proof, but only a reader can check that the theorem states what we meant.
 `#check` prints the statement as Lean understood it:
@@ -100,6 +112,10 @@ The proof uses only the definition of `MyNat`.
 Tao states Peano's axioms as assumptions in τ2.1; with this definition each of them can be proved.
 
 # Quantifier order
+%%%
+htmlId := "quantifier-order"
+%%%
+
 
 `A` and `B` use the same symbols in a different order.
 Translate each into English before opening the answer.
@@ -135,6 +151,10 @@ When a statement mixes `∀` and `∃`, read their order before anything else.
 :::
 
 # Next
+%%%
+htmlId := "next"
+%%%
+
 
 τ2.1 builds these numbers from Peano's axioms.
 Tao's companion has [the Lean for that section](https://teorth.github.io/analysis/Analysis/Section_2_1/), and its page here follows when Matt finishes it.

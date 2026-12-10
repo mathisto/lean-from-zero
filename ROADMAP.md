@@ -21,7 +21,8 @@ Phase 1, in progress:
 - [x] Tao's companion pages built from the pinned dependency into `_out/tau/`, in the Deliverator frame (`static/tau.css`), with the τ mark and a credit line.
 - [x] Label links with hover statements (`annotate.py`): 581 labels indexed, 35 citations linked. τ2.1 cites none, because each of its labels heads its own declaration; the first link is in τ2.2.
 - [x] Glossary links, first mention per page (τ2.1: "inductive types").
-- [ ] Link `/tau/` from the front page and the path (copy for Matt's approval).
+- [x] τ stops in the path link to Tao's pages (quieter until our notes land); τ2.1 in our prose links to its section; glossary hovers on our pages too.
+- [ ] Front-page intro: its "a page when Matt finishes it" line contradicts tenet 3 (copy for Matt's approval).
 - [ ] Margin notes keyed by declaration (`notes/Section_2_1.md`), once Matt has worked τ2.1; a note naming a missing declaration fails the build.
 - [ ] Verso's own hover cards for Lean code still use Tao's layout widths: check them against the reading measure on τ2.1 at 390.
 

@@ -4,7 +4,7 @@ open Verso.Output Html
 
 namespace LeanFromZero
 
-/-- A stop on the path. `slug` is set only once the page exists (tenet 3). -/
+/-- A stop on the path. `slug` names our own page; a τ stop without one links to Tao's companion page. -/
 structure Stop where
   mark : String
   title : String
@@ -52,10 +52,14 @@ def splitMark (title : String) : Option String × String :=
     if m.startsWith "τ" || m.startsWith "λ" then (some m, " ".intercalate rest) else (none, title)
   | _ => (none, title)
 
+/-- Where a τ section lives: Tao's companion page, which our notes annotate. -/
+def tauHref (mark : String) : String :=
+  "tau/Analysis/Section_" ++ ((mark.toList.drop 1).map fun c => if c == '.' then '_' else c).asString ++ "/"
+
 def stopHtml (s : Stop) : Html :=
   match s.slug with
   | some slug => html%{<li class="stop"><a href={slug ++ "/"}>{markHtml s.mark}<span class="name">{s.title}</span></a></li>}
-  | none => html%{<li class="stop"><span>{markHtml s.mark}<span class="name">{s.title}</span></span></li>}
+  | none => html%{<li class="stop companion"><a href={tauHref s.mark}>{markHtml s.mark}<span class="name">{s.title}</span></a></li>}
 
 def legHtml (leg : Leg) : Html :=
   let stops := Html.seq (leg.stops.toArray.map stopHtml)
