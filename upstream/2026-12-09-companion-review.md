@@ -1,8 +1,8 @@
 # Review of Tao's companion, 2026-12-09
 
-**Status: PARKED** (Matt, 2026-12-09). Set aside for later; nothing sent upstream. To pick it up: check the items still apply to upstream `main` (the line numbers are against `554b68e`), then follow "How to send it" at the end. The MeasureTheory/Misc review had not reported when this was parked; its findings go in a section 8 when they arrive.
+**Status: PARKED** (Matt, 2026-12-09). Set aside for later; nothing sent upstream. To pick it up: check the items still apply to upstream `main` (the line numbers are against `554b68e`), then follow "How to send it" at the end. The MeasureTheory/Misc findings are section 8.
 
-**TL;DR.** A read of `teorth/analysis` at `554b68e` (Lean v4.36.0) for anything worth sending upstream. No exercise is false as formalized: issue #517 already caught those, and they are fixed. What is left is four statements that say less than the book, two declarations stranded in the wrong namespace, a set of wrong cross-references, docstrings that contradict their statements, names that contradict their statements, and typos. Nothing has been sent; Matt picks what goes, and in what form.
+**TL;DR.** A read of `teorth/analysis` at `554b68e` (Lean v4.36.0) for anything worth sending upstream. In the Analysis I sections no exercise is false as formalized (issue #517 caught those, and they are fixed). The MeasureTheory and Misc folders do have false statements: two exercises and an uninhabitable example class (section 8). In the Analysis I sections what is left is four statements that say less than the book, two declarations stranded in the wrong namespace, a set of wrong cross-references, docstrings that contradict their statements, names that contradict their statements, and typos. Nothing has been sent; Matt picks what goes, and in what form.
 
 **Method.** The build log (500 warnings, tallied below), `codespell`, and six parallel reviews by chapter: 2–3, 4–5, 6–7, 8–9, 10–11 plus appendices, and MeasureTheory/Misc. Each review had to back a claim about a statement with a Lean file that proves the counterexample against the real repo; the main session re-ran those files (all check, none uses `sorry`). They are in `evidence/`; check one with `lake env lean <file>` from `../analysis`. Book numbering could only be judged against neighboring declarations, since we have no copy of the text here; items that depend on the book are marked **unverified**. No open issue or PR covered any item (searched by declaration name).
 
@@ -80,6 +80,29 @@ Leftover debug `#check`s: `Section_4_4.lean:61,62,70`, `Section_5_epilogue.lean:
 ## 7. Build warnings
 
 500 warnings at `554b68e`, nearly all from the v4.36.0 bump: `Mathlib.Tactic.Peel.peel` deprecated (38), `[Hypotheses]` instance without free variables (33), `push Not` made no progress (31), `ENNReal.summable` and friends deprecated (26), unused simp arguments and unused tactics (24), and one "consider adding `module`" warning per file. The maintainers bump the toolchain themselves (#736, #738), so a cleanup PR should be offered, not sent cold.
+
+## 8. MeasureTheory and Misc
+
+False as stated (verified in Lean; files in `evidence/`, prefixed `mt_` and `misc_`). The first two counterexamples use companion exercises that are true but still `sorry`; the third uses only Lean's standard axioms.
+
+| Where | What is wrong | Fix |
+|---|---|---|
+| `MeasureTheory/Section_1_1_2.lean:1251` `JordanMeasurable.measure_of_equidecomposable` (Exercise 1.1.17) | The pieces need not be Jordan measurable, and "disjoint interiors" is vacuous for pieces with empty interior. Split [0,1] into rationals and irrationals in [0,½) and [½,1], translate the upper two by −½: the hypotheses hold, but the measures are 1 and ½. | Add `(hP : ∀ i, JordanMeasurable (P i)) (hQ : ∀ i, JordanMeasurable (Q i))`. |
+| `MeasureTheory/Section_1_1_3.lean:1117` `JordanMeasurable.iff_integrable` (Exercise 1.1.25) | False for an empty interval: with `I = Icc 1 0`, `f = 0`, the left side fails (`RiemannIntegrableOn` needs a nonempty interval) and the right side holds. Its siblings carry `hnonempty`. | Add `(hnonempty : I.toSet.Nonempty)`. |
+| `Misc/Probability.lean:74` `FinitelyAdditive.ExampleProb` | Asks for ℙ(E \ G) = 0.4 and ℙ(Gᶜ) = 0.3, but E \ G ⊆ Gᶜ, so no instance exists and `ExampleProb.map` is vacuous. | Change one constant, e.g. ℙ(Gᶜ) = 0.7, and recheck the others. |
+| `Misc/SI.lean:187–207` | Wrong dimensions: inductance (gives s⁻³ A⁻³; a henry is kg m² s⁻² A⁻²), magnetic flux density (length 1; a tesla has length 0), Boltzmann's `k` (energy **plus** temperature; J/K is minus), Avogadro's `N_A` (amount; 1/mol is −1), `ε₀` and `μ₀` (missing the per-metre). No file uses them yet. | `voltage_unit + time_unit - current_unit`; `- (2 • length_unit)`; `energy_unit - temperature_unit`; `Scalar (-amount_unit)`; subtract `length_unit` from `ε₀` and `μ₀`. |
+
+Other MeasureTheory items:
+
+- `Section_1_2_1.lean:4184` `Lebesgue_outer_measure.univ` takes `{hd : 0 < d}` as an implicit argument that can be neither inferred nor passed, so the lemma cannot be used (verified). Fix: `(hd : 0 < d)`.
+- `Misc/equational.lean` is imported by nothing and never built, the same shape as PR #737. It compiles on its own.
+- `Section_1_1_2.lean:902` `measure_of_translate` says "translation invariance" but proves only `≤`.
+- `Section_1_2_0.lean:1487` the docstring says the outer measure of the rationals "is zero rather than infinite (I think)", while the statement says `2*R`.
+- `MeasureTheory/README.md:18` links `Section_1_2.lean`/`.html`; the file is `Section_1_2_0`.
+- `Section_1_3_3.lean:11–17` `∀ x, g x ≤ f x ∧ R = hg.integ` puts the second conjunct inside the `∀` (harmless here, but not what it means).
+- Duplicates: `exercise_1_2_1_union` and the example near line 415 of `Section_1_2_0`; `Bornology.IsBounded.inElementary` and `IsElementary.contains_bounded`; `LebesgueMeasurable.empty` and `empty'`; Lemma 1.2.13 items ordered (iv), (vi), (v).
+- Already noted in the source, not new: `instDistribMulAction` in `Section_1_4_3` leaves an unprovable `smul_add`.
+- Typos in `Misc/UnitsSystem.lean`: "free module inan group" (line 12), "Existing units implications" → "implementations" (line 17).
 
 ## How to send it
 
