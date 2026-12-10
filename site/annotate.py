@@ -14,6 +14,7 @@ template or a stylesheet. Stdlib only.
 
 Usage: python3 annotate.py [--selftest]
 """
+import functools
 import html
 import re
 import shutil
@@ -105,9 +106,9 @@ def our_blocks(h):
         yield start, stop.search(h, start).start()
 
 
-def wrap_prose(h, ctx, blocks):
+def wrap_prose(h, ctx, blocks, used=None):
     """Rewrite the text of each prose block; never inside code or links."""
-    used = set()
+    used = set() if used is None else used
     out, pos = [], 0
     for start, end in blocks(h):
         if start < pos:
@@ -171,18 +172,53 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
-def templates(used, labels, gloss):
-    tpl = []
-    for kind, k in sorted(used):
+def inline(text):
+    """Glossary body text: escaped, with `backticks` set as code."""
+    t = html.escape(" ".join(text.split()), quote=False)
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+
+
+@functools.cache
+def dest_name(path):
+    """'numbers-from-nothing/#addition' -> 'λ0.1 Numbers from nothing: Addition', read from the built page."""
+    page, _, anchor = path.partition("#")
+    try:
+        h = (OUT / page / "index.html").read_text(encoding="utf-8")
+    except OSError:
+        return page
+    name = html.unescape(re.search(r"<title>(.*?)</title>", h).group(1)).split(" · ")[0]
+    name = re.sub(r"^(\d+)\.(\d+)\.\s*", r"τ\1.\2 ", name)
+    hm = anchor and re.search(rf'id="{re.escape(anchor)}"[^>]*>(.*?)</h\d>', h)
+    return f"{name}: {html.unescape(re.sub(r'<[^>]+>', '', hm.group(1)))}" if hm else name
+
+
+def card(title, body, verb, href, where):
+    return (f'<div class="tip-head"><p class="tip-title">{html.escape(title)}</p></div>'
+            f'<div class="tip-body">{body}</div>'
+            f'<p class="tip-foot">{verb} <a href="{href}">{html.escape(where)}</a></p>')
+
+
+def templates(used, ctx):
+    """A card for each used key, and for every key the cards themselves mention, so cards nest."""
+    queue, done, tpl = sorted(used), set(), []
+    while queue:
+        kind, k = queue.pop()
+        if (kind, k) in done:
+            continue
+        done.add((kind, k))
         if kind == "ref":
-            items = "".join(
-                f'<p class="tip-label">{html.escape(d["text"])}</p>'
-                f'<code class="hl lean block">{d["stmt"]}</code>' for d in labels[k])
-            tpl.append(f'<template id="tip-ref-{slug(k)}">{items}</template>')
+            ds = ctx["labels"][k]
+            body = "".join(f'<code class="hl lean block">{d["stmt"]}</code>' for d in ds)
+            path = "tau/" + ds[0]["href"]
+            tpl.append(f'<template id="tip-ref-{slug(k)}">'
+                       f'{card(ds[0]["text"], body, "Declared in", ctx["to_tau"] + ds[0]["href"], dest_name(path))}</template>')
         else:
-            g = gloss[k]
-            tpl.append(f'<template id="tip-gloss-{k}"><p class="tip-label">{html.escape(g["term"])}</p>'
-                       f'<p>{html.escape(" ".join(g["body"].split()))}</p></template>')
+            g, inner = ctx["gloss"][k], {("gloss", k)}
+            body, _ = wrap_prose(inline(g["body"]), ctx, lambda h: [(0, len(h))], inner)
+            queue += sorted(inner - done)
+            term = g["term"][0].upper() + g["term"][1:]
+            tpl.append(f'<template id="tip-gloss-{k}">'
+                       f'{card(term, f"<p>{body}</p>", "Taught in", ctx["to_root"] + g["see"], dest_name(g["see"]))}</template>')
     return "".join(tpl)
 
 
@@ -221,11 +257,12 @@ def main():
             '<script src="../static/hovers.js" defer="defer"></script></head>')
     refs = 0
     for rel, h in pages.items():
-        h, used = wrap_prose(h, ctx | {"to_tau": "", "to_root": "../"}, tao_blocks)
+        tctx = ctx | {"to_tau": "", "to_root": "../"}
+        h, used = wrap_prose(h, tctx, tao_blocks)
         refs += sum(1 for u in used if u[0] == "ref")
         h = tau_mark(h, rel)
         h = h.replace("</head>", head, 1)
-        h = h.replace("</body>", f'<div hidden="hidden">{templates(used, labels, gloss)}</div></body>', 1)
+        h = h.replace("</body>", f'<div hidden="hidden">{templates(used, tctx)}</div></body>', 1)
         (DST / rel).write_text(h, encoding="utf-8")
     print(f"tau: {len(pages)} pages, {len(labels)} labels indexed, {refs} label links")
 
@@ -233,9 +270,10 @@ def main():
     ours = [p for p in OUT.rglob("index.html") if not p.relative_to(OUT).parts[0].startswith(("tau", "-", "static"))]
     for p in ours:
         h = p.read_text(encoding="utf-8")
-        h, used = wrap_prose(h, ctx | {"to_tau": "tau/", "to_root": ""}, our_blocks)
+        tctx = ctx | {"to_tau": "tau/", "to_root": ""}
+        h, used = wrap_prose(h, tctx, our_blocks)
         h = h.replace("</head>", '<script src="static/hovers.js" defer="defer"></script></head>', 1)
-        h = h.replace("</body>", f'<div hidden="hidden">{templates(used, labels, gloss)}</div></body>', 1)
+        h = h.replace("</body>", f'<div hidden="hidden">{templates(used, tctx)}</div></body>', 1)
         p.write_text(h, encoding="utf-8")
         print(f"{p.relative_to(OUT).parent.as_posix() or '/'}: {', '.join(sorted(k for _, k in used)) or 'no links'}")
 
@@ -260,6 +298,10 @@ def selftest():
     assert out.count('href="tau/Analysis/Section_2_1/"') == 1, out  # not the heading, not code; τ9.9 has no page
     assert out.count('class="gloss"') == 1 and 'href="x/"' in out   # first mention only
     assert 'href="tau/Analysis/S/#X"' in out                        # a label cited in our list
+    g["proof"] = {"term": "proof", "match": ["proof"], "body": "A `term` whose type is an inductive type.", "see": "y/"}
+    tpl = templates({("gloss", "proof")}, ctx)
+    assert "<code>term</code>" in tpl and 'data-tip="gloss-inductive-type"' in tpl, tpl  # code, and a nested term
+    assert 'id="tip-gloss-inductive-type"' in tpl and tpl.count('class="gloss"') == 1, tpl  # its card exists; no self-link
     print("selftest ok")
 
 

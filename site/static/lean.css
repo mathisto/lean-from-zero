@@ -43,13 +43,38 @@
 a.tau-ref, a.gloss { color: inherit; text-decoration: underline dotted var(--dv-secondary); text-decoration-thickness: 1px; text-underline-offset: .22em; }
 a.tau-ref:hover, a.gloss:hover { color: var(--dv-link-hover); text-decoration-color: currentColor; }
 
-/* Hover cards. */
-.tippy-box[data-theme~="lfz"] { background: var(--dv-surface); color: var(--dv-text); border: 1px solid var(--dv-rule); border-radius: var(--dv-panel-radius); font: 400 15px/1.55 var(--dv-reading-font); }
-.tippy-box[data-theme~="lfz"] > .tippy-arrow { color: var(--dv-surface); }
-.tippy-box[data-theme~="lfz"] .tippy-content { padding: var(--dv-space-3) var(--dv-space-4); }
-.tippy-box[data-theme~="lfz"] .tip-label { margin: 0 0 var(--dv-space-2); font-family: var(--dv-heading-font); color: var(--dv-text); }
-.tippy-box[data-theme~="lfz"] p { margin: 0; }
-.tippy-box[data-theme~="lfz"] code.block { display: block; margin-top: var(--dv-space-2); padding: var(--dv-space-2) var(--dv-space-3); background: var(--dv-code-surface); border-radius: var(--dv-control-radius); font: 14px/1.5 var(--dv-code); white-space: pre-wrap; }
+/* Hover cards, Lean's and ours: a raised panel with a hairline, and a shadow that lifts it off the code under it. */
+.tippy-box { background: var(--dv-raised) !important; color: var(--dv-text) !important; border: 1px solid var(--dv-rule); border-radius: var(--dv-panel-radius); box-shadow: 0 12px 32px rgb(0 0 0 / .5); }
+.tippy-box > .tippy-arrow { color: var(--dv-raised) !important; }
+
+/* Lean's hovers: signatures and messages in code, docstrings in the reading face under a rule. */
+.tippy-box:not([data-theme~="lfz"]) { font: 400 14px/1.5 var(--dv-code); }
+.tippy-box:not([data-theme~="lfz"]) .tippy-content { padding: var(--dv-space-2) var(--dv-space-3); }
+.tippy-box .docstring { font: 400 15px/1.55 var(--dv-reading-font); white-space: normal; }
+.tippy-box .hover-info + .hover-info > .docstring, .tippy-box .hover-info > code + .docstring { margin-top: var(--dv-space-2); padding-top: var(--dv-space-2); border-top: 1px solid var(--dv-rule); }
+.tippy-box .docstring > :first-child { margin-top: 0; }
+.tippy-box .docstring > :last-child { margin-bottom: 0; }
+.tippy-box .docstring :is(p, ul, ol) { margin: var(--dv-space-2) 0; }
+.tippy-box .docstring :is(ul, ol) { padding-left: 1.25em; }
+
+/* Our cards: the term in the heading face, the definition, then where its link goes. */
+.tippy-box[data-theme~="lfz"] { font: 400 15px/1.55 var(--dv-reading-font); }
+.tippy-box[data-theme~="lfz"][data-pinned] { border-color: color-mix(in srgb, var(--accent) 55%, var(--dv-rule)); }
+.tippy-box[data-theme~="lfz"] .tippy-content { padding: 0; }
+.tip-head { display: flex; align-items: center; gap: var(--dv-space-1); padding: var(--dv-space-2) var(--dv-space-2) var(--dv-space-2) var(--dv-space-4); border-bottom: 1px solid var(--dv-rule); }
+.tip-title { flex: 1; margin: 0; font: 400 18px/1.3 var(--dv-heading-font); color: var(--dv-text); }
+.tip-head button { display: grid; place-items: center; inline-size: 28px; block-size: 28px; padding: 0; border: 0; border-radius: var(--dv-control-radius); background: none; color: var(--dv-secondary); cursor: pointer; }
+.tip-head button:hover { color: var(--dv-text); background: var(--dv-hover); }
+.tip-head button:focus-visible { outline: 2px solid var(--dv-focus); outline-offset: 1px; }
+.tip-head button[aria-pressed="true"] { color: var(--accent); }
+.tip-head svg { inline-size: 16px; block-size: 16px; }
+.tip-body { padding: var(--dv-space-3) var(--dv-space-4); }
+.tip-body p { margin: 0; }
+.tip-body code.block { display: block; padding: var(--dv-space-2) var(--dv-space-3); background: var(--dv-surface); border-radius: var(--dv-control-radius); font: 14px/1.5 var(--dv-code); white-space: pre-wrap; }
+.tip-body code.block + code.block { margin-top: var(--dv-space-2); }
+.tip-foot { margin: 0; padding: var(--dv-space-2) var(--dv-space-4); border-top: 1px solid var(--dv-rule); font-size: 13px; color: var(--dv-secondary); }
+.tip-foot a { color: var(--dv-link); }
+.tip-foot a:hover { color: var(--dv-link-hover); }
 
 /* Inline code in prose, ours and Tao's: one step lighter than the page, with a hairline, so it reads as code. */
-.dv-article code:not([class]), .code-content > .verso-text.mod-doc code, .code-content > .md-text.mod-doc code { font: 400 0.9em var(--dv-code); background: var(--dv-hover); border: 1px solid var(--dv-rule); padding: 0 0.3em; border-radius: 3px; white-space: nowrap; }
+.dv-article code:not([class]), .code-content > .verso-text.mod-doc code, .code-content > .md-text.mod-doc code, .tippy-box .docstring code, .tip-body code:not([class]) { font: 400 0.9em var(--dv-code); background: var(--dv-hover); border: 1px solid var(--dv-rule); padding: 0 0.3em; border-radius: 3px; white-space: nowrap; }

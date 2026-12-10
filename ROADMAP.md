@@ -21,7 +21,8 @@ Done as drafts for Matt's approval: λ0.1 introduces the successor before `succ`
 
 1. A glossary page, `/glossary/`, listing every entry; cards link to it, and Matt reviews entries there.
 2. A successor-builder figure on λ0.1: predict how many `succ` make 3, then build it and watch the term grow beside its numeral.
-3. Richer cards: the term's Lean form (ℕ / `Nat`) and where the link goes.
+3. Richer cards. Done 2026-12-10: a title row, code set as code, a footer naming where the link goes, cards that nest (a term inside a card opens its own card beside it), pin and close buttons, and Escape closing from the top card down. Lean's own code hovers now set docstrings in the reading face with code chips.
+   Left: when Escape or × closes a card that has focus, focus should return to the term that opened it (today it falls to the page). Hold-to-open on a real phone is untested (it was tested only by focus in a 390 px browser).
 4. Run buttons on the lab Lean server (lovelace, tailnet-only).
 
 ## Next: the annotated guide

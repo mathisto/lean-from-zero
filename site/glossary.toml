@@ -1,6 +1,6 @@
 # Glossary: terms Matt asked about while reading, in our words.
 # Each entry: term (display), match (phrases that get the hover on τ pages),
-# body (the definition), see (where the site teaches it), asked (when it came up).
+# body (the definition; `backticks` mark Lean code; terms it mentions get their own nested cards), see (where the site teaches it), asked (when it came up).
 # New entries are added from the conversation; Matt reviews them before each deploy.
 
 [cauchy-sequence]
@@ -21,7 +21,7 @@ match = ["formal limit", "LIM"]
 body = """
 Tao's name in τ5.3 for the real number that a Cauchy sequence of rationals stands for, written LIM aₙ. \
 Two Cauchy sequences have the same formal limit when their terms eventually get arbitrarily close to each other. \
-The companion's LIM accepts any sequence and returns 0 for one that is not Cauchy: a junk value.
+The companion's `LIM` accepts any sequence and returns 0 for one that is not Cauchy: a junk value.
 """
 see = "reading-lean/#junk-values"
 asked = "2026-12-09"
@@ -30,7 +30,7 @@ asked = "2026-12-09"
 term = "junk value"
 match = ["junk value", "junk values", "dummy value"]
 body = """
-The value a Lean function returns where the mathematics leaves it undefined, so that the function has a value for every input: 1 / 0 = 0, 5 − 7 = 0 on ℕ, and the companion's LIM of a non-Cauchy sequence is 0. \
+The value a Lean function returns where the mathematics leaves it undefined, so that the function has a value for every input: 1 / 0 = 0, 5 − 7 = 0 on ℕ, and the companion's `LIM` of a non-Cauchy sequence is 0. \
 Theorems that matter assume a hypothesis that rules the junk case out, such as b ≠ 0 or "a is Cauchy". \
 When reading a statement, check that it does: Lean accepts a statement that is true only because of a junk value.
 """
@@ -53,7 +53,7 @@ term = "inductive type"
 match = ["inductive type", "inductive types"]
 body = """
 A type defined by listing every way to build its values; nothing else is a value of the type. \
-The companion's natural numbers in τ2.1 have two: zero, and succ n for any natural number n. \
+The companion's natural numbers in τ2.1 have two: `zero`, and `succ n` for any natural number n. \
 From that list Lean derives induction, to prove a statement for every value, and recursion, to define a function on every value.
 """
 see = "reading-lean/#new-types"
@@ -65,7 +65,7 @@ match = ["natural numbers", "natural number"]
 body = """
 The counting numbers 0, 1, 2, 3, …, starting from 0 in both Tao's book and Lean. \
 τ2.1 does not take them for granted: it lists the properties they must have, Peano's axioms, and the companion builds them as an inductive type with a zero and a successor. \
-Lean's own type of them is ℕ, also written Nat.
+Lean's own type of them is `ℕ`, also written `Nat`.
 """
 see = "numbers-from-nothing/#the-definition"
 asked = "2026-12-09"
@@ -75,7 +75,7 @@ term = "proof, prove"
 match = ["proof", "proofs", "prove", "proves", "proved", "proving"]
 body = """
 An argument that a statement follows from the axioms, the definitions and results already proved. \
-In Lean a proof is a value whose type is the statement, and Lean's kernel checks it: a file that compiles without sorry has proved what it states. \
+In Lean a proof is a value whose type is the statement, and Lean's kernel checks it: a file that compiles without `sorry` has proved what it states. \
 Whether the statement says what you meant is beyond any checker; a reader has to compare it with the book.
 """
 see = "reading-lean/#statements-are-types"
@@ -85,7 +85,7 @@ asked = "2026-12-09"
 term = "type"
 match = ["types", "type"]
 body = """
-What kind of thing a value is: 3 has type ℕ, and fun n => n + 1 has type ℕ → ℕ. \
+What kind of thing a value is: `3` has type `ℕ`, and `fun n => n + 1` has type `ℕ → ℕ`. \
 Lean gives every expression exactly one type and checks it before anything runs, so adding a number to a function fails before any proof begins. \
 Statements are types too, and a proof of a statement is a value of that type.
 """
@@ -96,7 +96,7 @@ asked = "2026-12-10"
 term = "tactic"
 match = ["tactics", "tactic"]
 body = """
-A command inside a by block that changes what remains to prove; rw rewrites with an equation, for example, and induction splits a goal into a base case and a step. \
+A command inside a `by` block that changes what remains to prove; `rw` rewrites with an equation, for example, and `induction` splits a goal into a base case and a step. \
 Lean runs the tactics one at a time and builds the proof term from them. \
 On this site, click a tactic in a code block to see the goals it leaves.
 """
@@ -107,7 +107,7 @@ asked = "2026-12-10"
 term = "goal"
 match = ["goals", "goal"]
 body = """
-What is left to prove at a point in a tactic proof, shown as the hypotheses you may use above a line and the statement to prove below it, after ⊢. \
+What is left to prove at a point in a tactic proof, shown as the hypotheses you may use above a line and the statement to prove below it, after `⊢`. \
 Each tactic turns the current goal into zero or more new ones; the proof is done when none remain.
 """
 see = "reading-lean/#tactic-proofs"
@@ -119,7 +119,7 @@ match = ["induction"]
 body = """
 A way to prove a statement about every natural number: prove it for 0, then prove that whenever it holds for n it also holds for n + 1. \
 In τ2.1 it is Peano's fifth axiom. \
-In Lean it comes free with any inductive type, one case for each way of building a value, and the induction tactic sets those cases up as goals.
+In Lean it comes free with any inductive type, one case for each way of building a value, and the `induction` tactic sets those cases up as goals.
 """
 see = "numbers-from-nothing/#the-definition"
 asked = "2026-12-10"
@@ -140,7 +140,7 @@ term = "recursion, recurses"
 match = ["recursion", "recurses", "recursive", "recursively"]
 body = """
 Defining a function in terms of itself on smaller inputs. \
-On the natural numbers, say what the function does at 0, then say what it does at succ n using its value at n; because every number is built from 0 by finitely many successors, that covers every number. \
+On the natural numbers, say what the function does at 0, then say what it does at `succ n` using its value at n; because every number is built from 0 by finitely many successors, that covers every number. \
 Lean accepts a recursive definition only once it can see the recursion ends.
 """
 see = "numbers-from-nothing/#addition"
@@ -151,7 +151,7 @@ term = "argument"
 match = ["arguments", "argument"]
 body = """
 A value handed to a function. \
-In Lean you write the arguments after the function, separated by spaces, as double 5 or add m n. \
+In Lean you write the arguments after the function, separated by spaces, as `double 5` or `add m n`. \
 Arguments in curly braces are implicit, so Lean works them out from the others and you never write them.
 """
 see = "reading-lean/#functions"
@@ -161,9 +161,9 @@ asked = "2026-12-10"
 term = "compute"
 match = ["compute", "computes", "computed", "computation"]
 body = """
-To work out a value by running the definitions; #eval does it on request. \
-Lean can also compute inside a proof: rfl proves an equation whose two sides compute to the same term. \
-It only gets as far as the definitions allow, so zero + n is stuck while n is an unknown variable.
+To work out a value by running the definitions; `#eval` does it on request. \
+Lean can also compute inside a proof: `rfl` proves an equation whose two sides compute to the same term. \
+It only gets as far as the definitions allow, so `zero + n` is stuck while `n` is an unknown variable.
 """
 see = "numbers-from-nothing/#addition"
 asked = "2026-12-10"
@@ -184,7 +184,7 @@ match = ["axioms", "axiom"]
 body = """
 A statement accepted without proof, as a starting point. \
 τ2.1 opens with Peano's five axioms about the natural numbers, and everything after is proved from them. \
-The companion builds the numbers as an inductive type, which turns those axioms into theorems Lean can prove; #print axioms shows what a proof still assumes.
+The companion builds the numbers as an inductive type, which turns those axioms into theorems Lean can prove; `#print axioms` shows what a proof still assumes.
 """
 see = "tau/Analysis/Section_2_1/"
 asked = "2026-12-10"
@@ -193,9 +193,9 @@ asked = "2026-12-10"
 term = "Peano numeral"
 match = ["Peano numerals", "Peano numeral"]
 body = """
-A natural number written as some number of successors applied to zero: two is succ (succ zero). \
-It is unary, so a thousand takes a thousand succs. \
-The number is data that Lean can take apart with match, which is how addition and induction on MyNat work.
+A natural number written as some number of successors applied to zero: two is `succ (succ zero)`. \
+It is unary, so a thousand takes a thousand `succ`s. \
+The number is data that Lean can take apart with `match`, which is how addition and induction on `MyNat` work.
 """
 see = "numbers-from-nothing/#the-definition"
 asked = "2026-12-10"
@@ -205,9 +205,9 @@ term = "Church numeral"
 match = ["Church numerals", "Church numeral"]
 body = """
 A natural number written as a function, from Alonzo Church's λ-calculus, which has functions and nothing else. \
-Two is fun f x => f (f x): apply f twice. \
+Two is `fun f x => f (f x)`: apply `f` twice. \
 Like a Peano numeral it is unary. \
-Folding a Peano numeral, with x in place of zero and f in place of each succ, turns it into its Church numeral.
+Folding a Peano numeral, with `x` in place of `zero` and `f` in place of each `succ`, turns it into its Church numeral.
 """
 see = "numbers-from-nothing/#the-definition"
 asked = "2026-12-10"
