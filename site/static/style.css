@@ -24,7 +24,6 @@ cite { font-style: normal; }
 /* Reading column: Verso wraps each heading's content in a section. */
 .dv-article > section { display: grid; gap: var(--dv-space-4); }
 .dv-article p { margin: 0; max-inline-size: var(--dv-reading-measure); text-wrap: pretty; }
-.dv-article p code { font: 400 0.9em var(--dv-code); background: var(--dv-code-surface); padding: 0.05em 0.3em; border-radius: 3px; white-space: nowrap; }
 
 /* The τ and λ marks: section signs for Tao's book and our Lean prelude, set in the heading face. The sigil is identity, so Signal. */
 .mark { font-family: var(--dv-heading-font); font-variant-numeric: tabular-nums; white-space: nowrap; }

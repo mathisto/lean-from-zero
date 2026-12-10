@@ -50,3 +50,6 @@ a.tau-ref:hover, a.gloss:hover { color: var(--dv-link-hover); text-decoration-co
 .tippy-box[data-theme~="lfz"] .tip-label { margin: 0 0 var(--dv-space-2); font-family: var(--dv-heading-font); color: var(--dv-text); }
 .tippy-box[data-theme~="lfz"] p { margin: 0; }
 .tippy-box[data-theme~="lfz"] code.block { display: block; margin-top: var(--dv-space-2); padding: var(--dv-space-2) var(--dv-space-3); background: var(--dv-code-surface); border-radius: var(--dv-control-radius); font: 14px/1.5 var(--dv-code); white-space: pre-wrap; }
+
+/* Inline code in prose, ours and Tao's: one step lighter than the page, with a hairline, so it reads as code. */
+.dv-article code:not([class]), .code-content > .verso-text.mod-doc code, .code-content > .md-text.mod-doc code { font: 400 0.9em var(--dv-code); background: var(--dv-hover); border: 1px solid var(--dv-rule); padding: 0 0.3em; border-radius: 3px; white-space: nowrap; }
