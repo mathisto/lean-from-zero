@@ -80,3 +80,57 @@ Whether the statement says what you meant is beyond any checker; a reader has to
 """
 see = "reading-lean/#statements-are-types"
 asked = "2026-12-09"
+
+[type]
+term = "type"
+match = ["types", "type"]
+body = """
+What kind of thing a value is: 3 has type ℕ, and fun n => n + 1 has type ℕ → ℕ. \
+Lean gives every expression exactly one type and checks it before anything runs, so adding a number to a function fails before any proof begins. \
+Statements are types too, and a proof of a statement is a value of that type.
+"""
+see = "reading-lean/#every-term-has-a-type"
+asked = "2026-12-10"
+
+[tactic]
+term = "tactic"
+match = ["tactics", "tactic"]
+body = """
+A command inside a by block that changes what remains to prove; rw rewrites with an equation, for example, and induction splits a goal into a base case and a step. \
+Lean runs the tactics one at a time and builds the proof term from them. \
+On this site, click a tactic in a code block to see the goals it leaves.
+"""
+see = "reading-lean/#tactic-proofs"
+asked = "2026-12-10"
+
+[goal]
+term = "goal"
+match = ["goals", "goal"]
+body = """
+What is left to prove at a point in a tactic proof, shown as the hypotheses you may use above a line and the statement to prove below it, after ⊢. \
+Each tactic turns the current goal into zero or more new ones; the proof is done when none remain.
+"""
+see = "reading-lean/#tactic-proofs"
+asked = "2026-12-10"
+
+[induction]
+term = "induction"
+match = ["induction"]
+body = """
+A way to prove a statement about every natural number: prove it for 0, then prove that whenever it holds for n it also holds for n + 1. \
+In τ2.1 it is Peano's fifth axiom. \
+In Lean it comes free with any inductive type, one case for each way of building a value, and the induction tactic sets those cases up as goals.
+"""
+see = "numbers-from-nothing/#the-definition"
+asked = "2026-12-10"
+
+[statement]
+term = "statement"
+match = ["statements", "statement"]
+body = """
+A claim that is either true or false, such as "for every natural number n, 0 + n = n". \
+In Lean a statement is a type, and proving it means building a value of that type. \
+Lean checks proofs on its own; whether a statement says what the book means is for a reader to check, which is why each page here reads the statement first.
+"""
+see = "reading-lean/#statements-are-types"
+asked = "2026-12-10"
