@@ -13,7 +13,11 @@
 - [ ] Upstream contributions to `teorth/analysis`: **parked** 2026-12-09 in `upstream/2026-12-09-companion-review.md`; Matt picks what to send when he returns to it
 - [ ] Deploy `lean-from-zero.mattkelly.io`, after Matt approves the page (tenet 5); drop `noindex` at launch; the rust-ownership way (`homelab` 2026-11-18-rust-ownership-site.md`)
 
-## Next: koans
+## Next: the annotated guide
+
+τ pages become Tao's companion pages enriched with our margin notes, label and glossary hovers, Run buttons on a lab Lean server, and interactive figures. Design and phases: `design/2026-12-09-annotated-guide.md`, waiting on Matt's four decisions at its end.
+
+## Then: koans
 
 The repo becomes something anyone can clone or use as a GitHub template to walk the path themselves, like Ruby Koans: one folder per Tao chapter, one file per τ section, exercises left as `sorry`. A runner in the terminal builds in path order and stops at the first unsolved koan ("meditate on τ2.2 `add_assoc`"). Matt submits his own solutions through the same path.
 
