@@ -17,6 +17,10 @@ Read it once from top to bottom, then come back to it as a reference.
 ```
 
 # Comments and commands
+%%%
+htmlId := "comments-and-commands"
+%%%
+
 
 ```lean primer
 /-- A docstring documents the declaration below it. -/
@@ -33,6 +37,10 @@ Companion files open with a `/-! … -/` block, the docstring for the whole file
 A command starting with `#` asks Lean a question and adds nothing to the file.
 
 # Every term has a type
+%%%
+htmlId := "every-term-has-a-type"
+%%%
+
 
 ```lean primer
 #check (3 : ℕ)      -- read "3, as a natural number"
@@ -46,6 +54,10 @@ A colon inside parentheses picks the type: Section 2.1 writes `(0:Nat)` to mean 
 Type ℕ as `\N`, and `↦` as `\mapsto`; `=>` works in place of `↦`.
 
 # Functions
+%%%
+htmlId := "functions"
+%%%
+
 
 ```lean primer
 def double (n : ℕ) : ℕ := 2 * n
@@ -64,6 +76,10 @@ A definition reads `def name (arguments) : result type := body`.
 The type `ℕ → ℕ → ℕ` takes a ℕ, then another ℕ, and returns a ℕ; the arrow groups to the right, so `add3 1` is a function waiting for two more numbers.
 
 # Arguments Lean fills in
+%%%
+htmlId := "arguments-lean-fills-in"
+%%%
+
 
 ```lean primer
 def twice {α : Type} (f : α → α) (x : α) : α := f (f x)
@@ -80,6 +96,10 @@ An underscore `_` asks Lean to fill in a single value.
 Companion statements begin with binders like `{n m:Nat}`: read them as "for any n and m".
 
 # Namespaces and dot notation
+%%%
+htmlId := "namespaces-and-dot-notation"
+%%%
+
 
 ```lean primer
 namespace Demo
@@ -98,6 +118,10 @@ The prefix `_root_` reaches past the namespace: `_root_.Nat` is Lean's built-in 
 `x.f` looks for `f` in the namespace of the type of `x`, which is why `(5 : ℕ).succ` finds `Nat.succ`.
 
 # New types
+%%%
+htmlId := "new-types"
+%%%
+
 
 ```lean primer
 inductive Color where
@@ -126,6 +150,10 @@ A `structure` is a record with named fields.
 The angle brackets `⟨…⟩` (type `\<` and `\>`) build whichever structure the expected type asks for; in a proof the same brackets take one apart.
 
 # Instances and notation
+%%%
+htmlId := "instances-and-notation"
+%%%
+
 
 ```lean primer
 instance : Add Point where
@@ -138,6 +166,10 @@ Operators and numerals belong to classes such as `Add`, `Zero` and `OfNat`, and 
 Section 2.1 gives its numbers a zero with an instance and writes the successor of `n` as `n++` with a `postfix` notation.
 
 # Statements are types
+%%%
+htmlId := "statements-are-types"
+%%%
+
 
 ```lean primer
 #check 2 + 2 = 4
@@ -151,6 +183,10 @@ Mathlib's `lemma` means the same as `theorem`, and `example` is a theorem withou
 `rfl` proves an equation whose two sides compute to the same value.
 
 # Reading the symbols
+%%%
+htmlId := "reading-the-symbols"
+%%%
+
 
 ```lean primer
 section
@@ -174,6 +210,10 @@ A quantifier reaches as far right as it can: `∀ n, P → Q` means `∀ n, (P �
 The order of quantifiers is the first thing to check in a statement; 0.1 has an exercise on it.
 
 # Hypotheses are arguments
+%%%
+htmlId := "hypotheses-are-arguments"
+%%%
+
 
 ```lean primer
 theorem pos_of_ne_zero' (n : ℕ) (h : n ≠ 0) : 0 < n := Nat.pos_of_ne_zero h
@@ -187,6 +227,10 @@ To use it, pass a number and a proof that the number is not zero: here `by decid
 Hypothesis names start with `h` by convention.
 
 # Tactic proofs
+%%%
+htmlId := "tactic-proofs"
+%%%
+
 
 ```lean primer
 theorem and_swap' (P Q : Prop) : P ∧ Q → Q ∧ P := by
@@ -256,6 +300,10 @@ Lean accepts `sorry` with a warning, and the theorem is then assumed rather than
 Every exercise in the companion starts as a `sorry`, and the work is replacing each one with a proof.
 
 # Declarations in the companion
+%%%
+htmlId := "declarations-in-the-companion"
+%%%
+
 
 ```lean primer
 abbrev Pair := ℕ × ℕ
@@ -270,6 +318,10 @@ An `abbrev` is a definition that Lean unfolds whenever it needs to, so `Pair` an
 `noncomputable` marks a definition that Lean accepts but cannot run: `pick` names an element of a nonempty set without saying how to find it.
 
 # Junk values
+%%%
+htmlId := "junk-values"
+%%%
+
 
 ```lean primer (name := junkDiv)
 #eval (1 : ℚ) / 0
@@ -322,6 +374,10 @@ When a statement divides, subtracts on ℕ or takes a `LIM`, look for the hypoth
 Kevin Buzzard's [FAQ on division by zero](https://xenaproject.wordpress.com/2020/07/05/division-by-zero-in-type-theory-a-faq/) covers the design in more depth.
 
 # A statement from τ2.1
+%%%
+htmlId := "a-statement-from-2-1"
+%%%
+
 
 With this, a statement from the companion can be read in full.
 Here is Tao's Proposition 2.1.16, on recursive definitions:
