@@ -1,6 +1,6 @@
 # Design: a programmer's annotated Analysis I
 
-**Status: PROPOSED** (2026-12-09), waiting on Matt's decisions at the end. Nothing below is built yet.
+**Status: ACCEPTED** (Matt, 2026-12-09). Decisions: tenets 3 and 7 as proposed (now in `AGENTS.md`); the Lean server is tailnet-only first; the glossary grows from Matt's questions during reading sessions; the name stays Lean From Zero, with "a programmer's annotated Analysis I" as its line. Phase 1 is next.
 
 **TL;DR.** Each τ section page becomes Tao's own companion page for that section, built from our fork of `teorth/analysis` with his full text and Lean, and enriched by us: margin notes beside his text, hover definitions for terms, a hover on every "Axiom 2.2" that shows what Axiom 2.2 says, math set by KaTeX, highlighted and hoverable Lean, a Run button that sends a block to a Lean server on the lab, and small interactive figures that make the reader predict and then see the idea. The prelude (0.0, 0.1, …) stays as hand-written pages. The parts any reader of Tao's site would want go back upstream; our notes stay ours.
 

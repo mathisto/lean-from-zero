@@ -15,7 +15,7 @@
 
 ## Next: the annotated guide
 
-τ pages become Tao's companion pages enriched with our margin notes, label and glossary hovers, Run buttons on a lab Lean server, and interactive figures. Design and phases: `design/2026-12-09-annotated-guide.md`, waiting on Matt's four decisions at its end.
+τ pages become Tao's companion pages enriched with our margin notes, label and glossary hovers, Run buttons on a lab Lean server, and interactive figures. Design and phases: `design/2026-12-09-annotated-guide.md`, accepted 2026-12-09; phase 1 (τ2.1 pilot) is next.
 
 ## Then: koans
 

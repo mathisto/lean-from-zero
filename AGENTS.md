@@ -6,10 +6,11 @@ Matt is learning mathematics from its foundations in Lean 4, working through Ter
 
 1. **The statement is what people must check.** The kernel checks proofs; only a reader can check that a statement says the right thing. Every page leads with reading: an English reading first, then the elaborated form, then the proof.
 2. **Every snippet compiles.** All Lean on the site is checked by Lean at build time. No hand-typed Lean in prose. `sorry`, custom `axiom` and `native_decide` are flagged wherever they appear.
-3. **A page follows the work.** A τ-section page is published only after Matt has finished that section. Pages report real status; no invented progress, quotes or experiences.
-4. **Our words, Tao's credit.** Never reproduce the book's text: explain in our own words and cite it. Code quoted from the companion keeps its Apache-2.0 attribution.
+3. **Our notes follow the work.** Tao's companion text appears for every τ section, credited and unedited. Our notes, readings and figures for a section appear only after Matt has worked through it. Pages report real status; no invented progress, quotes or experiences.
+4. **Our words, Tao's credit.** Never reproduce the book's text: explain in our own words and cite it. The companion's text and code (Apache-2.0) are shown with attribution and never edited.
 5. **Matt's voice, Matt's approval.** Matt thinks out loud; drafts are written from that and he approves them before they ship. Never publish dictation verbatim.
-6. **Deliverator frame, mathematical content.** The Deliverator palette and Iosevka (Etoile for headings, Aile for body, Iosevka for code). Not the custom "Deliverator Workshop" faces. Run the impeccable critique, audit and polish on every template change.
+6. **Deliverator frame, mathematical content.** The Deliverator palette and Iosevka (Etoile for headings, Aile for body, Iosevka for code). Not the custom "Deliverator Workshop" faces. Every template change passes the `ui-ux` gate: uxlint, `impeccable detect` on the served page, and a 390/1280 render.
+7. **Figures teach.** An interactive figure ships only if it makes the reader predict or act on the idea, and the page reads in full without it. It works by keyboard and single tap, states its result in text, and holds still under reduced motion.
 
 ## τ notation
 
@@ -19,7 +20,9 @@ A section of Tao's Analysis I is cited as **τ2.1**, the way legal code uses §.
 
 1. Matt reads the section and talks through it; readings go in `readings/`, the session in `journal/YYYY-MM-DD.md` (templates in `README.md`).
 2. He fills the `sorry`s in the fork, one commit per exercise saying what was proved.
-3. When the section is done, draft its page from his readings and surprises; he approves; it ships.
+3. When the section is done, draft its notes and figures from his readings and surprises; he approves; they ship.
+
+The glossary (`site/glossary.toml`) grows from Matt's questions: when he asks what a term means, answer, then add or extend its entry in our words, citing where it is taught. He reviews new entries in a batch before each deploy.
 
 ## Site
 

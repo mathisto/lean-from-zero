@@ -20,7 +20,7 @@ Learn mathematics from its foundations in Lean, through Tao's Analysis I, in pub
 
 ## Positioning
 
-The site teaches reading statements before proving them, and every Lean line on it was checked by Lean when the page was built. It is one person's real progress, not a finished course.
+Lean From Zero: a programmer's annotated Analysis I. The site teaches reading statements before proving them, and every Lean line on it was checked by Lean when the page was built. It is one person's real progress, not a finished course.
 
 ## Capabilities and constraints
 
@@ -41,9 +41,11 @@ Part of mattkelly.io; uses its Deliverator palette with Iosevka (Etoile, Aile, m
 
 1. The statement is what people must check.
 2. Every snippet compiles.
-3. A page follows the work.
+3. Our notes follow the work.
 4. Our words, Tao's credit.
 5. Matt's voice, Matt's approval.
+6. Deliverator frame, mathematical content.
+7. Figures teach.
 
 ## Accessibility and inclusion
 

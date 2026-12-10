@@ -1,0 +1,60 @@
+# Glossary: terms Matt asked about while reading, in our words.
+# Each entry: term (display), match (phrases that get the hover on τ pages),
+# body (the definition), see (where the site teaches it), asked (when it came up).
+# New entries are added from the conversation; Matt reviews them before each deploy.
+
+[cauchy-sequence]
+term = "Cauchy sequence"
+match = ["Cauchy sequence", "Cauchy sequences", "non-Cauchy", "IsCauchy"]
+body = """
+A sequence whose terms eventually stay within any chosen distance of one another: for every ε > 0 there is an index N after which any two terms differ by at most ε. \
+The definition never mentions a limit. \
+That is how τ5 builds the real numbers from rationals: 1, 1.4, 1.41, 1.414, … is Cauchy although no rational number is its limit. \
+A sequence that never settles, such as 0, 1, 0, 1, …, is not Cauchy.
+"""
+see = "reading-lean/#junk-values"
+asked = "2026-12-09"
+
+[formal-limit]
+term = "formal limit"
+match = ["formal limit", "LIM"]
+body = """
+Tao's name in τ5.3 for the real number that a Cauchy sequence of rationals stands for, written LIM aₙ. \
+Two Cauchy sequences have the same formal limit when their terms eventually get arbitrarily close to each other. \
+The companion's LIM accepts any sequence and returns 0 for one that is not Cauchy: a junk value.
+"""
+see = "reading-lean/#junk-values"
+asked = "2026-12-09"
+
+[junk-value]
+term = "junk value"
+match = ["junk value", "junk", "dummy value"]
+body = """
+The value a Lean function returns where the mathematics leaves it undefined, so that the function has a value for every input: 1 / 0 = 0, 5 − 7 = 0 on ℕ, and the companion's LIM of a non-Cauchy sequence is 0. \
+Theorems that matter assume a hypothesis that rules the junk case out, such as b ≠ 0 or "a is Cauchy". \
+When reading a statement, check that it does: Lean accepts a statement that is true only because of a junk value.
+"""
+see = "reading-lean/#junk-values"
+asked = "2026-12-09"
+
+[total-function]
+term = "total function"
+match = ["total function", "total functions", "partial function", "partial functions"]
+body = """
+A function with a value for every input of its type. \
+Every Lean function is total, so a function the book leaves partial, such as division, becomes either total with a junk value or a function that also takes a proof that its input is allowed. \
+Lean libraries prefer the first, because carrying those proofs through every rewrite is painful.
+"""
+see = "reading-lean/#junk-values"
+asked = "2026-12-09"
+
+[inductive-type]
+term = "inductive type"
+match = ["inductive type", "inductive types", "inductive"]
+body = """
+A type defined by listing every way to build its values; nothing else is a value of the type. \
+The companion's natural numbers in τ2.1 have two: zero, and succ n for any natural number n. \
+From that list Lean derives induction, to prove a statement for every value, and recursion, to define a function on every value.
+"""
+see = "reading-lean/#new-types"
+asked = "2026-12-09"
