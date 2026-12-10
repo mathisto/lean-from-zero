@@ -46,6 +46,8 @@ MyNat.succ (MyNat.succ (MyNat.zero))
 
 Lean ran that `#eval` when this page was built, and the box is its answer.
 The answer looks like the question because two is already as simple as a `MyNat` gets: there is nothing left to compute, so Lean prints it back.
+Writing a number as so many successors of zero is called a Peano numeral: two takes two `succ`s, and a thousand takes a thousand.
+λ-calculus has a cousin, the Church numeral, which writes two as a function that applies another function twice.
 There is no numeral `2` for `MyNat` yet; Lean only knows what this definition tells it.
 A `MyNat` is either `zero` or `succ n` for some `MyNat` `n`, and Lean allows no other values.
 Induction follows from that: to prove a statement about every `MyNat`, prove it for `zero`, then prove that it carries from any `n` to `succ n`.

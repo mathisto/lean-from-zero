@@ -188,3 +188,26 @@ The companion builds the numbers as an inductive type, which turns those axioms 
 """
 see = "tau/Analysis/Section_2_1/"
 asked = "2026-12-10"
+
+[peano-numeral]
+term = "Peano numeral"
+match = ["Peano numerals", "Peano numeral"]
+body = """
+A natural number written as some number of successors applied to zero: two is succ (succ zero). \
+It is unary, so a thousand takes a thousand succs. \
+The number is data that Lean can take apart with match, which is how addition and induction on MyNat work.
+"""
+see = "numbers-from-nothing/#the-definition"
+asked = "2026-12-10"
+
+[church-numeral]
+term = "Church numeral"
+match = ["Church numerals", "Church numeral"]
+body = """
+A natural number written as a function, from Alonzo Church's λ-calculus, which has functions and nothing else. \
+Two is fun f x => f (f x): apply f twice. \
+Like a Peano numeral it is unary. \
+Folding a Peano numeral, with x in place of zero and f in place of each succ, turns it into its Church numeral.
+"""
+see = "numbers-from-nothing/#the-definition"
+asked = "2026-12-10"
