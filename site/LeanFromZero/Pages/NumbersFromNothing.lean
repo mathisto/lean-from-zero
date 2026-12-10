@@ -44,6 +44,8 @@ Here is two, the successor of the successor of zero:
 MyNat.succ (MyNat.succ (MyNat.zero))
 ```
 
+Lean ran that `#eval` when this page was built, and the box is its answer.
+The answer looks like the question because two is already as simple as a `MyNat` gets: there is nothing left to compute, so Lean prints it back.
 There is no numeral `2` for `MyNat` yet; Lean only knows what this definition tells it.
 A `MyNat` is either `zero` or `succ n` for some `MyNat` `n`, and Lean allows no other values.
 Induction follows from that: to prove a statement about every `MyNat`, prove it for `zero`, then prove that it carries from any `n` to `succ n`.
@@ -70,6 +72,15 @@ instance : Add MyNat := ⟨add⟩
 Adding `zero` changes nothing, and adding the successor of `m` gives the successor of adding `m`: n + (m + 1) = (n + m) + 1.
 Each step makes the second argument smaller, so the recursion reaches `zero` and stops.
 The `instance` line tells Lean that `+` on two `MyNat`s means `add`.
+Now `#eval` has work to do. Two plus one runs `add` twice and comes back as three:
+
+```lean nat (name := twoPlusOne)
+#eval succ (succ zero) + succ zero
+```
+
+```leanOutput twoPlusOne
+MyNat.succ (MyNat.succ (MyNat.succ (MyNat.zero)))
+```
 
 ```lean nat
 theorem add_zero (n : MyNat) : n + zero = n := rfl
