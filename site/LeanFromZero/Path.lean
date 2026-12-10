@@ -16,7 +16,8 @@ structure Leg where
 
 /-- Tao's section titles follow the companion's `literate.toml`. -/
 def path : List Leg := [
-  ⟨"Prelude", [⟨"∅1", "Numbers from nothing", some "numbers-from-nothing"⟩]⟩,
+  ⟨"Prelude", [⟨"0.0", "Reading Lean", some "reading-lean"⟩,
+    ⟨"0.1", "Numbers from nothing", some "numbers-from-nothing"⟩]⟩,
   ⟨"Chapter 2: The natural numbers", [
     ⟨"τ2.1", "The Peano axioms", none⟩, ⟨"τ2.2", "Addition", none⟩,
     ⟨"τ2.3", "Multiplication", none⟩]⟩,
@@ -35,17 +36,19 @@ def path : List Leg := [
     ⟨"τ5.6", "Real exponentiation, part I", none⟩]⟩
 ]
 
-/-- "τ2.1" renders as a sigil plus a number, the way legal code sets §. -/
+/-- "τ2.1" renders as a sigil plus a number, the way legal code sets §.
+A prelude mark such as "0.0" has no sigil: the prelude is ours, not Tao's. -/
 def markHtml (mark : String) : Html :=
   match mark.toList with
-  | c :: rest => html%{<span class="mark"><span class="sigil">{toString c}</span>{String.join (rest.map toString)}</span>}
+  | 'τ' :: rest => html%{<span class="mark"><span class="sigil">"τ"</span>{String.join (rest.map toString)}</span>}
   | [] => .empty
+  | _ => html%{<span class="mark">{mark}</span>}
 
 /-- Splits a page title like "τ2.1 The Peano axioms" into its mark and its name. -/
 def splitMark (title : String) : Option String × String :=
   match title.splitOn " " with
   | m :: rest@(_ :: _) =>
-    if m.startsWith "τ" || m.startsWith "∅" then (some m, " ".intercalate rest) else (none, title)
+    if m.startsWith "τ" || (m.front.isDigit && m.contains '.') then (some m, " ".intercalate rest) else (none, title)
   | _ => (none, title)
 
 def stopHtml (s : Stop) : Html :=

@@ -3,7 +3,7 @@ import LeanFromZero.Path
 open Verso Genre Blog
 open LeanFromZero
 
-#doc (Page) "∅1 Numbers from nothing" =>
+#doc (Page) "0.1 Numbers from nothing" =>
 
 This page defines the natural numbers in Lean and proves a few facts about addition, before τ2.1 introduces the same numbers through Peano's axioms.
 Hover over a name to see its type, and click a tactic to see the goal it leaves.

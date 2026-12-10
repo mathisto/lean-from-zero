@@ -23,7 +23,7 @@ A section of Tao's Analysis I is cited as **τ2.1**, the way legal code uses §.
 
 ## Site
 
-Build with `cd site && lake build && lake exe build-site --output _out`. A failing Lean block or a `leanOutput` that differs from Lean's real output fails the build. Page titles carry their mark: `#doc (Page) "τ2.1 The Peano axioms"`; the template sets the mark large. Pages live in `site/LeanFromZero/Pages/`; add each to `path` in `site/LeanFromZero/Path.lean` and to `Main.lean`.
+Build with `cd site && lake exe cache get && lake build && lake exe build-site --output _out` (the cache step once per Mathlib bump). The site requires Tao's companion at a pinned commit in `site/lakefile.lean`, so a page can `import Analysis.Section_2_1` and show his declarations; bump the pin together with the fork. A failing Lean block or a `leanOutput` that differs from Lean's real output fails the build. Page titles carry their mark: `#doc (Page) "τ2.1 The Peano axioms"`, or `"0.0 Reading Lean"` for the prelude (no sigil: the prelude is ours); the template sets the mark large. Pages live in `site/LeanFromZero/Pages/`; add each to `path` in `site/LeanFromZero/Path.lean` and to `Main.lean`.
 
 ## Git
 

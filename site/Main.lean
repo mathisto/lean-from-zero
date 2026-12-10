@@ -61,6 +61,7 @@ def theme : Theme := { Theme.default with primaryTemplate := primary, pageTempla
 
 def lfz : Site := site LeanFromZero.Pages.Front /
   static "static" ← "static"
+  "reading-lean" LeanFromZero.Pages.ReadingLean
   "numbers-from-nothing" LeanFromZero.Pages.NumbersFromNothing
 
 def main := blogMain theme lfz
