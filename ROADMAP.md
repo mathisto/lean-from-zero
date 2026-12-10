@@ -15,7 +15,14 @@
 
 ## Now: introduce before naming
 
-λ0.1 now introduces the successor before `succ` and explains `MyNat`, `inductive`, `deriving Repr`, `open` and `instance` at first use (draft, for Matt's approval). Still to do: the same pass over λ0.0 Reading Lean, which shows `def`, `#eval`, `#check`, `theorem`, `by` and the tactics in code before its prose names them.
+Done as drafts for Matt's approval: λ0.1 introduces the successor before `succ` and explains each name at first use; every λ0.0 section now opens with a lead that introduces its idea and keywords before the code. λ0.0 also now writes τ2.1 and λ0.1 instead of "Section 2.1" and "0.1".
+
+## Ideas, in order (proposed 2026-12-10)
+
+1. A glossary page, `/glossary/`, listing every entry; cards link to it, and Matt reviews entries there.
+2. A successor-builder figure on λ0.1: predict how many `succ` make 3, then build it and watch the term grow beside its numeral.
+3. Richer cards: the term's Lean form (ℕ / `Nat`) and where the link goes.
+4. Run buttons on the lab Lean server (lovelace, tailnet-only).
 
 ## Next: the annotated guide
 

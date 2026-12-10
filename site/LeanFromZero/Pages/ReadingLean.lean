@@ -21,6 +21,9 @@ Read it once from top to bottom, then come back to it as a reference.
 htmlId := "comments-and-commands"
 %%%
 
+A Lean file is a list of declarations, which add something new, and commands, which ask Lean about what is already there.
+The first declaration to know is `def`, which gives a name to a value; below, `answer` names the natural number 42.
+Text that Lean skips is a comment.
 
 ```lean primer
 /-- A docstring documents the declaration below it. -/
@@ -41,6 +44,8 @@ A command starting with `#` asks Lean a question and adds nothing to the file.
 htmlId := "every-term-has-a-type"
 %%%
 
+Every expression in Lean, called a term, has exactly one type, which says what kind of thing it is.
+`#check` shows the type of a term.
 
 ```lean primer
 #check (3 : ℕ)      -- read "3, as a natural number"
@@ -50,7 +55,7 @@ htmlId := "every-term-has-a-type"
 ```
 
 Read `x : T` as "x has type T".
-A colon inside parentheses picks the type: Section 2.1 writes `(0:Nat)` to mean Tao's own zero rather than Lean's.
+A colon inside parentheses picks the type: τ2.1 writes `(0:Nat)` to mean Tao's own zero rather than Lean's.
 Type ℕ as `\N`, and `↦` as `\mapsto`; `=>` works in place of `↦`.
 
 # Functions
@@ -58,6 +63,8 @@ Type ℕ as `\N`, and `↦` as `\mapsto`; `=>` works in place of `↦`.
 htmlId := "functions"
 %%%
 
+A function takes arguments and returns a result.
+`def` defines a named function by listing its arguments and saying what it returns; `fun` writes a function without a name.
 
 ```lean primer
 def double (n : ℕ) : ℕ := 2 * n
@@ -80,6 +87,9 @@ The type `ℕ → ℕ → ℕ` takes a ℕ, then another ℕ, and returns a ℕ;
 htmlId := "arguments-lean-fills-in"
 %%%
 
+Some arguments can be worked out from the others, and Lean lets you leave those out.
+Below, `twice` applies a function two times.
+It works on numbers, strings or anything else, so it takes the kind of value as an argument too, written `α` (the Greek letter alpha), and Lean fills it in at each use.
 
 ```lean primer
 def twice {α : Type} (f : α → α) (x : α) : α := f (f x)
@@ -100,6 +110,8 @@ Companion statements begin with binders like `{n m:Nat}`: read them as "for any 
 htmlId := "namespaces-and-dot-notation"
 %%%
 
+Names are grouped into namespaces, the way files are grouped into folders, so two libraries can each define a `Nat` without a clash.
+`namespace` and `end` put definitions inside one, and `open` lets you leave its prefix off.
 
 ```lean primer
 namespace Demo
@@ -122,6 +134,8 @@ The prefix `_root_` reaches past the namespace: `_root_.Nat` is Lean's built-in 
 htmlId := "new-types"
 %%%
 
+Besides functions, you can define new types.
+Two shapes are common: an `inductive` type, whose values come in a fixed list of forms, and a `structure`, a record with named fields.
 
 ```lean primer
 inductive Color where
@@ -144,7 +158,7 @@ def origin : Point := ⟨0, 0⟩   -- fields in order
 ```
 
 An `inductive` type lists every way to build a value, and Lean admits no other values.
-Section 2.1 builds its natural numbers this way, from `zero` and `succ`.
+τ2.1 builds its natural numbers this way, from `zero` and `succ`.
 A `match` takes a value apart case by case, and `_` matches anything.
 A `structure` is a record with named fields.
 The angle brackets `⟨…⟩` (type `\<` and `\>`) build whichever structure the expected type asks for; in a proof the same brackets take one apart.
@@ -154,6 +168,8 @@ The angle brackets `⟨…⟩` (type `\<` and `\>`) build whichever structure th
 htmlId := "instances-and-notation"
 %%%
 
+Lean knows what `+` means for numbers, but not for a type you have just defined.
+An `instance` tells it.
 
 ```lean primer
 instance : Add Point where
@@ -163,13 +179,15 @@ instance : Add Point where
 ```
 
 Operators and numerals belong to classes such as `Add`, `Zero` and `OfNat`, and an `instance` says what they mean for one type.
-Section 2.1 gives its numbers a zero with an instance and writes the successor of `n` as `n++` with a `postfix` notation.
+τ2.1 gives its numbers a zero with an instance and writes the successor of `n` as `n++` with a `postfix` notation.
 
 # Statements are types
 %%%
 htmlId := "statements-are-types"
 %%%
 
+The step from programming to proving is small, because a statement is itself a type and a proof is a value of that type.
+A `theorem` states something and gives its proof, the way a `def` names a type and gives a value.
 
 ```lean primer
 #check 2 + 2 = 4
@@ -178,7 +196,7 @@ theorem two_add_two : 2 + 2 = 4 := rfl
 ```
 
 A statement such as `2 + 2 = 4` is a type whose type is `Prop`, and a proof of the statement is a term of that type.
-So `theorem name : statement := proof` has the same shape as `def`, and checking a proof is checking a type.
+So `theorem name : statement := proof` has the shape of `def name : type := value`, and checking a proof is checking a type.
 Mathlib's `lemma` means the same as `theorem`, and `example` is a theorem without a name; the companion's exercises are mostly examples.
 `rfl` proves an equation whose two sides compute to the same value.
 
@@ -187,6 +205,9 @@ Mathlib's `lemma` means the same as `theorem`, and `example` is a theorem withou
 htmlId := "reading-the-symbols"
 %%%
 
+Mathematical statements are built from a few logical words: if-then, and, or, not, if and only if, for every, and there exists.
+Each has a Lean symbol; the comments give its reading and how to type it.
+The `section` and `variable` lines set up a few names for the examples to talk about, and are explained after the block.
 
 ```lean primer
 section
@@ -207,13 +228,14 @@ The right-hand column is what to type in the editor; Lean replaces it with the s
 `variable` names things for the rest of the `section`, so the lines inside can mention `P`, `Q` and `f`.
 A quantifier reaches as far right as it can: `∀ n, P → Q` means `∀ n, (P → Q)`.
 `¬P` is defined as `P → False`.
-The order of quantifiers is the first thing to check in a statement; 0.1 has an exercise on it.
+The order of quantifiers is the first thing to check in a statement; λ0.1 has an exercise on it.
 
 # Hypotheses are arguments
 %%%
 htmlId := "hypotheses-are-arguments"
 %%%
 
+A theorem with a condition, such as "if n ≠ 0 then 0 < n", takes the condition as one of its arguments.
 
 ```lean primer
 theorem pos_of_ne_zero' (n : ℕ) (h : n ≠ 0) : 0 < n := Nat.pos_of_ne_zero h
@@ -231,6 +253,8 @@ Hypothesis names start with `h` by convention.
 htmlId := "tactic-proofs"
 %%%
 
+Writing a whole proof as one term gets hard quickly.
+`by` lets you build it step by step instead, with tactics: each tactic is an instruction that changes the goal, which is what remains to be proved, until nothing remains.
 
 ```lean primer
 theorem and_swap' (P Q : Prop) : P ∧ Q → Q ∧ P := by
@@ -241,8 +265,7 @@ theorem and_swap' (P Q : Prop) : P ∧ Q → Q ∧ P := by
   . exact hp             -- the companion writes the bullet as `.`
 ```
 
-`by` switches from writing a proof term to giving instructions that build one.
-Each tactic changes the goal; click a tactic on this page to see the goal after it.
+Click a tactic on this page to see the goal after it.
 The rest of this section shows the tactics the companion uses most, one example each.
 
 ```lean primer
@@ -288,7 +311,7 @@ example (a b c : ℕ) (h₁ : a = b) (h₂ : b = c) : a = c :=
     _ = c := h₂          -- a chain of steps, each with its own proof
 ```
 
-Section 2.1 also uses `change`, which restates the goal in a form Lean accepts as equal, and `contrapose!`, which proves the contrapositive.
+τ2.1 also uses `change`, which restates the goal in a form Lean accepts as equal, and `contrapose!`, which proves the contrapositive.
 A proof that is not finished yet is `sorry`:
 
 ```lean primer
@@ -304,6 +327,7 @@ Every exercise in the companion starts as a `sorry`, and the work is replacing e
 htmlId := "declarations-in-the-companion"
 %%%
 
+Three more kinds of declaration appear throughout the companion.
 
 ```lean primer
 abbrev Pair := ℕ × ℕ
@@ -322,6 +346,8 @@ An `abbrev` is a definition that Lean unfolds whenever it needs to, so `Pair` an
 htmlId := "junk-values"
 %%%
 
+The book leaves some operations undefined for some inputs, such as division by zero.
+Lean has no undefined values, so here is what it does instead:
 
 ```lean primer (name := junkDiv)
 #eval (1 : ℚ) / 0
@@ -393,7 +419,7 @@ Chapter2.Nat.eq_recurse : ∀ (f : Chapter2.Nat → Chapter2.Nat → Chapter2.Na
 ```
 
 Take a function `f` of two numbers, a starting value `c`, and a sequence `a`.
-Then `a` starts at `c` and steps by `f`, meaning `a 0 = c` and `a (n++) = f n (a n)` for every `n`, exactly when `a` is the sequence `recurse f c` that Section 2.1 defines.
+Then `a` starts at `c` and steps by `f`, meaning `a 0 = c` and `a (n++) = f n (a n)` for every `n`, exactly when `a` is the sequence `recurse f c` that τ2.1 defines.
 So the recursive definition describes one sequence and only one.
 
-Next, [0.1 Numbers from nothing](numbers-from-nothing/) builds the natural numbers from scratch and proves a few facts about addition.
+Next, [λ0.1 Numbers from nothing](numbers-from-nothing/) builds the natural numbers from scratch and proves a few facts about addition.
