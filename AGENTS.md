@@ -12,6 +12,10 @@ Matt is learning mathematics from its foundations in Lean 4, working through Ter
 6. **Deliverator frame, mathematical content.** The Deliverator palette and Iosevka (Etoile for headings, Aile for body, Iosevka for code). Not the custom "Deliverator Workshop" faces. Every template change passes the `ui-ux` gate: uxlint, `impeccable detect` on the served page, and a 390/1280 render.
 7. **Figures teach.** An interactive figure ships only if it makes the reader predict or act on the idea, and the page reads in full without it. It works by keyboard and single tap, states its result in text, and holds still under reduced motion.
 
+## Introduce before naming
+
+Every idea gets a plain-English introduction before code names it, and every name in a code block (a type, a constructor, a keyword such as `inductive` or `deriving`) is explained at its first use. Abbreviations follow the full word: "successor" first, then "Lean shortens it to `succ`". Keep the names Lean and Tao's companion use, so the reader meets them once (Matt, 2026-12-10).
+
 ## τ notation
 
 A section of Tao's Analysis I is cited as **τ2.1**, the way legal code uses §. In titles the τ mark is set large in the heading face. Write it as `τ2.1` in source and prose; never "Section 2.1" or "Tao 2.1".

@@ -16,6 +16,12 @@ Hover over a name to see its type, and click a tactic to see the goal it leaves.
 htmlId := "the-definition"
 %%%
 
+Before any arithmetic, you can describe a natural number by how you reach it: start at zero, then step to the next number as many times as you need.
+The number right after `n` is called the successor of `n`, so 3 is the successor of the successor of the successor of zero.
+A starting point and a step are enough to build every natural number.
+
+Lean already has natural numbers, called `Nat`, so ours are called `MyNat` to keep the two apart.
+An `inductive` definition lists every way to build a value of a new type, one line for each:
 
 ```lean nat
 inductive MyNat where
@@ -24,6 +30,21 @@ inductive MyNat where
   deriving Repr
 ```
 
+`zero` is the starting point.
+`succ` is the step: it takes a `MyNat` `n` and gives back its successor, `succ n`.
+Lean's own `Nat` and Tao's companion both shorten successor to `succ`, so you will meet the same name in τ2.1.
+The last line, `deriving Repr`, has Lean write the code that prints a `MyNat`, so `#eval` can show one.
+Here is two, the successor of the successor of zero:
+
+```lean nat (name := two)
+#eval MyNat.succ (MyNat.succ MyNat.zero)
+```
+
+```leanOutput two
+MyNat.succ (MyNat.succ (MyNat.zero))
+```
+
+There is no numeral `2` for `MyNat` yet; Lean only knows what this definition tells it.
 A `MyNat` is either `zero` or `succ n` for some `MyNat` `n`, and Lean allows no other values.
 Induction follows from that: to prove a statement about every `MyNat`, prove it for `zero`, then prove that it carries from any `n` to `succ n`.
 
@@ -32,6 +53,8 @@ Induction follows from that: to prove a statement about every `MyNat`, prove it 
 htmlId := "addition"
 %%%
 
+
+`open MyNat` lets us write `zero` and `succ` instead of `MyNat.zero` and `MyNat.succ`.
 
 ```lean nat
 open MyNat
@@ -44,6 +67,9 @@ instance : Add MyNat := ⟨add⟩
 ```
 
 `add` recurses on its second argument.
+Adding `zero` changes nothing, and adding the successor of `m` gives the successor of adding `m`: n + (m + 1) = (n + m) + 1.
+Each step makes the second argument smaller, so the recursion reaches `zero` and stops.
+The `instance` line tells Lean that `+` on two `MyNat`s means `add`.
 
 ```lean nat
 theorem add_zero (n : MyNat) : n + zero = n := rfl
@@ -156,5 +182,4 @@ htmlId := "next"
 %%%
 
 
-τ2.1 builds these numbers from Peano's axioms.
-Tao's companion has [the Lean for that section](https://teorth.github.io/analysis/Analysis/Section_2_1/), and its page here follows when Matt finishes it.
+τ2.1 builds these numbers from Peano's axioms, with Tao's own `Nat` defined the same way as `MyNat`.

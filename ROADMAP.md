@@ -13,6 +13,10 @@
 - [ ] Upstream contributions to `teorth/analysis`: **parked** 2026-12-09 in `upstream/2026-12-09-companion-review.md`; Matt picks what to send when he returns to it
 - [ ] Deploy `lean-from-zero.mattkelly.io`, after Matt approves the page (tenet 5); drop `noindex` at launch; the rust-ownership way (`homelab` 2026-11-18-rust-ownership-site.md`)
 
+## Now: introduce before naming
+
+λ0.1 now introduces the successor before `succ` and explains `MyNat`, `inductive`, `deriving Repr`, `open` and `instance` at first use (draft, for Matt's approval). Still to do: the same pass over λ0.0 Reading Lean, which shows `def`, `#eval`, `#check`, `theorem`, `by` and the tactics in code before its prose names them.
+
 ## Next: the annotated guide
 
 τ pages become Tao's companion pages enriched with our margin notes, label and glossary hovers, Run buttons on a lab Lean server, and interactive figures. Design and phases: `design/2026-12-09-annotated-guide.md`, accepted 2026-12-09.
