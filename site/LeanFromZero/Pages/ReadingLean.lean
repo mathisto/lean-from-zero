@@ -5,7 +5,7 @@ import LeanFromZero.Path
 open Verso Genre Blog
 open LeanFromZero
 
-#doc (Page) "0.0 Reading Lean" =>
+#doc (Page) "λ0.0 Reading Lean" =>
 
 Lean is a programming language in which a proof is also a program.
 This page covers the syntax needed to read Tao's Lean companion, in the order it appears there.

@@ -16,6 +16,8 @@ Matt is learning mathematics from its foundations in Lean 4, working through Ter
 
 A section of Tao's Analysis I is cited as **τ2.1**, the way legal code uses §. In titles the τ mark is set large in the heading face. Write it as `τ2.1` in source and prose; never "Section 2.1" or "Tao 2.1".
 
+Our Lean prelude is marked **λ**: λ0.0 is Reading Lean, λ0.1 is Numbers from nothing. τ is for Tao, λ for Lean (it is the lambda of λ-calculus, which Lean still accepts for `fun`).
+
 ## Workflow per τ section
 
 1. Matt reads the section and talks through it; readings go in `readings/`, the session in `journal/YYYY-MM-DD.md` (templates in `README.md`).
@@ -26,7 +28,7 @@ The glossary (`site/glossary.toml`) grows from Matt's questions: when he asks wh
 
 ## Site
 
-Build with `cd site && lake exe cache get && lake build && lake exe build-site --output _out && lake build @Analysis:literateHtml && python3 annotate.py` (the cache step once per Mathlib bump; the literate step takes about 10 minutes cold, then is cached). The last two steps render Tao's companion pages to `_out/tau/` and add our layer: the τ mark, the credit line, label links with hover statements, and glossary links (`site/glossary.toml`); `annotate.py` never edits his words or code. Edits to `site/static/` need `build-site` again before `annotate.py`, which copies nothing from `static/`. The site requires Tao's companion at a pinned commit in `site/lakefile.lean`, so a page can `import Analysis.Section_2_1` and show his declarations; bump the pin together with the fork. A failing Lean block or a `leanOutput` that differs from Lean's real output fails the build. Page titles carry their mark: `#doc (Page) "τ2.1 The Peano axioms"`, or `"0.0 Reading Lean"` for the prelude (no sigil: the prelude is ours); the template sets the mark large. Pages live in `site/LeanFromZero/Pages/`; add each to `path` in `site/LeanFromZero/Path.lean` and to `Main.lean`.
+Build with `cd site && lake exe cache get && lake build && lake exe build-site --output _out && lake build @Analysis:literateHtml && python3 annotate.py` (the cache step once per Mathlib bump; the literate step takes about 10 minutes cold, then is cached). The last two steps render Tao's companion pages to `_out/tau/` and add our layer: the τ mark, the credit line, label links with hover statements, and glossary links (`site/glossary.toml`); `annotate.py` never edits his words or code. Edits to `site/static/` need `build-site` again before `annotate.py`, which copies nothing from `static/`. The site requires Tao's companion at a pinned commit in `site/lakefile.lean`, so a page can `import Analysis.Section_2_1` and show his declarations; bump the pin together with the fork. A failing Lean block or a `leanOutput` that differs from Lean's real output fails the build. Page titles carry their mark: `#doc (Page) "τ2.1 The Peano axioms"`, or `"λ0.0 Reading Lean"` for the prelude (λ marks our Lean prelude, τ marks Tao's sections); the template sets the mark large. Pages live in `site/LeanFromZero/Pages/`; add each to `path` in `site/LeanFromZero/Path.lean` and to `Main.lean`.
 
 ## Git
 
