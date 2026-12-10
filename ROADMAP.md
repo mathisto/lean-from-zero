@@ -10,7 +10,7 @@
 - [x] 0.0 Reading Lean, a syntax primer built from what the companion's Chapter 2 uses (draft copy, awaiting Matt's approval). The prelude is numbered 0.0, 0.1, … with no sigil; τ stays Tao's.
 - [x] The site requires the companion at a pinned commit (Mathlib comes with it), so pages can import and quote Tao's real declarations
 - [ ] Matt judges the feel
-- [ ] Upstream contributions to `teorth/analysis`: see `upstream/2026-12-09-companion-review.md`; Matt picks what to send
+- [ ] Upstream contributions to `teorth/analysis`: **parked** 2026-12-09 in `upstream/2026-12-09-companion-review.md`; Matt picks what to send when he returns to it
 - [ ] Deploy `lean-from-zero.mattkelly.io`, after Matt approves the page (tenet 5); drop `noindex` at launch; the rust-ownership way (`homelab` 2026-11-18-rust-ownership-site.md`)
 
 ## Next: koans

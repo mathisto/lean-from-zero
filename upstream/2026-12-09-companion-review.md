@@ -1,5 +1,7 @@
 # Review of Tao's companion, 2026-12-09
 
+**Status: PARKED** (Matt, 2026-12-09). Set aside for later; nothing sent upstream. To pick it up: check the items still apply to upstream `main` (the line numbers are against `554b68e`), then follow "How to send it" at the end. The MeasureTheory/Misc review had not reported when this was parked; its findings go in a section 8 when they arrive.
+
 **TL;DR.** A read of `teorth/analysis` at `554b68e` (Lean v4.36.0) for anything worth sending upstream. No exercise is false as formalized: issue #517 already caught those, and they are fixed. What is left is four statements that say less than the book, two declarations stranded in the wrong namespace, a set of wrong cross-references, docstrings that contradict their statements, names that contradict their statements, and typos. Nothing has been sent; Matt picks what goes, and in what form.
 
 **Method.** The build log (500 warnings, tallied below), `codespell`, and six parallel reviews by chapter: 2–3, 4–5, 6–7, 8–9, 10–11 plus appendices, and MeasureTheory/Misc. Each review had to back a claim about a statement with a Lean file that proves the counterexample against the real repo; the main session re-ran those files (all check, none uses `sorry`). They are in `evidence/`; check one with `lake env lean <file>` from `../analysis`. Book numbering could only be judged against neighboring declarations, since we have no copy of the text here; items that depend on the book are marked **unverified**. No open issue or PR covered any item (searched by declaration name).
