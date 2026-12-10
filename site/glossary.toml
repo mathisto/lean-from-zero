@@ -28,7 +28,7 @@ asked = "2026-12-09"
 
 [junk-value]
 term = "junk value"
-match = ["junk value", "junk", "dummy value"]
+match = ["junk value", "junk values", "dummy value"]
 body = """
 The value a Lean function returns where the mathematics leaves it undefined, so that the function has a value for every input: 1 / 0 = 0, 5 − 7 = 0 on ℕ, and the companion's LIM of a non-Cauchy sequence is 0. \
 Theorems that matter assume a hypothesis that rules the junk case out, such as b ≠ 0 or "a is Cauchy". \
@@ -50,7 +50,7 @@ asked = "2026-12-09"
 
 [inductive-type]
 term = "inductive type"
-match = ["inductive type", "inductive types", "inductive"]
+match = ["inductive type", "inductive types"]
 body = """
 A type defined by listing every way to build its values; nothing else is a value of the type. \
 The companion's natural numbers in τ2.1 have two: zero, and succ n for any natural number n. \

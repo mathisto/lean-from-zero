@@ -7,7 +7,7 @@ open LeanFromZero
 def siteName := "Lean From Zero"
 
 def stylesheets : Html := .seq <| #["deliverator/signal.css", "deliverator/tokens.css", "deliverator/controls.css",
-  "deliverator/pages.css", "deliverator/composition.css", "style.css"].map fun f =>
+  "deliverator/pages.css", "deliverator/composition.css", "lean.css", "style.css"].map fun f =>
   html%{<link rel="stylesheet" href={"static/" ++ f}/>}
 
 def primary : Template := do

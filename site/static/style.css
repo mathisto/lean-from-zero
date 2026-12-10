@@ -2,42 +2,6 @@
    This file holds only what the library does not: the Iosevka override, the τ mark,
    the path index, and Lean's highlighted code mapped onto the library's syntax roles. */
 
-/* Matt's brief for this site: Iosevka, not the Workshop faces. Subset to Latin, Greek and
-   math symbols, because every page sets τ, ∀, ∃ and ℕ. */
-@font-face { font-family: "Iosevka Etoile"; src: url("fonts/iosevkaetoile.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Iosevka Aile"; src: url("fonts/iosevkaaile.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Iosevka"; src: url("fonts/iosevka.woff2") format("woff2"); font-display: swap; }
-
-:root {
-  --dv-heading-font: "Iosevka Etoile", serif;
-  --dv-reading-font: "Iosevka Aile", sans-serif;
-  --dv-font: "Iosevka Aile", sans-serif;
-  --dv-code: "Iosevka", ui-monospace, monospace;
-  --dv-breadcrumb-font: "Iosevka", ui-monospace, monospace;
-  --dv-heading-tracking: -0.02em;
-
-  /* Verso's hover and message colors, from the same palette. */
-  --verso-structure-font-family: var(--dv-heading-font);
-  --verso-text-font-family: var(--dv-reading-font);
-  --verso-code-font-family: var(--dv-code);
-  --verso-text-color: var(--dv-text); --verso-code-color: var(--dv-syntax-text); --verso-structure-color: var(--dv-text);
-  --verso-selected-color: var(--dv-hover);
-  --verso-tooltip-color: var(--dv-text); --verso-tooltip-bg-color: var(--dv-hover);
-  --verso-tooltip-border-color: var(--dv-rule); --verso-tooltip-separator-color: var(--dv-rule);
-  --verso-code-info-hover-bg-color: var(--dv-hover); --verso-info-indicator-color: var(--blue);
-  --verso-tooltip-info-border-color: var(--dv-rule);
-  --verso-code-warning-hover-bg-color: var(--dv-hover); --verso-warning-indicator-color: var(--dv-warning);
-  --verso-tooltip-warning-border-color: var(--dv-warning);
-  --verso-code-error-hover-bg-color: var(--dv-hover); --verso-error-indicator-color: var(--dv-danger);
-  --verso-message-error-color: var(--dv-danger); --verso-tooltip-error-border-color: var(--dv-danger);
-  --verso-tactic-state-color: var(--dv-text); --verso-tactic-state-bg-color: var(--dv-surface);
-  --verso-tactic-state-border-color: var(--dv-rule);
-  --verso-tactic-toggle-color: var(--dv-rule); --verso-tactic-toggle-checked-color: var(--dv-secondary);
-  --verso-code-keyword-color: var(--dv-syntax-keyword); --verso-code-keyword-weight: normal;
-  --verso-code-const-color: var(--dv-syntax-call);
-  --verso-code-var-color: var(--dv-syntax-text); --verso-code-var-style: normal;
-  --verso-code-hover-bg-color: var(--dv-hover);
-}
 
 body.dv-page { font-size: var(--dv-reading-size); line-height: 1.6; }
 a { color: var(--dv-link); text-decoration-thickness: 1px; text-underline-offset: .22em; }
