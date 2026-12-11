@@ -3,6 +3,17 @@ import LeanFromZero.Path
 open Verso Genre Blog
 open LeanFromZero
 
+def peanoSymbols := symbolTable [
+  ("zero : MyNat", "zero is a natural number", "0 \\in \\mathbb{N}"),
+  ("succ : MyNat → MyNat", "the successor of a natural number is a natural number", "n \\in \\mathbb{N} \\implies n{+}{+} \\in \\mathbb{N}")]
+def addSymbols := symbolTable [
+  ("MyNat → MyNat → MyNat", "takes two natural numbers to one", "+ : \\mathbb{N} \\times \\mathbb{N} \\to \\mathbb{N}"),
+  ("| n, zero => n", "n plus zero is n", "n + 0 := n"),
+  ("| n, succ m => succ (add n m)", "n plus the successor of m is the successor of n plus m", "n + (m{+}{+}) := (n + m){+}{+}")]
+def zeroAddSymbols := symbolTable [
+  ("∀ (n : MyNat), zero + n = n", "for every natural number n, zero plus n is n", "\\forall n \\in \\mathbb{N},\\ 0 + n = n"),
+  ("(n : MyNat)", "n has type MyNat", "n \\in \\mathbb{N}")]
+
 #doc (Page) "λ0.1 Numbers from nothing" =>
 
 This page defines the natural numbers in Lean and proves a few facts about addition, before τ2.1 introduces the same numbers through Peano's axioms.
@@ -55,14 +66,11 @@ If you have written a grammar for a parser, the shape is familiar.
 In BNF, the notation grammars are written in, the whole definition is one line, `n ::= zero | succ n`: a number is `zero`, or `succ` applied to a number.
 Induction follows from that: to prove a statement about every `MyNat`, prove it for `zero`, then prove that it carries from any `n` to `succ n`.
 
-:::bridge "In a book"
-τ2.1 states the same two rules as axioms.
-$`\mathbb{N}` is the set of natural numbers, $`\in` reads "is an element of", and $`\implies` reads "implies":
+τ2.1 states these two rules as its first axioms, in the notation a mathematics book uses.
+A book calls the set of natural numbers $`\mathbb{N}`, reads $`\in` as "is an element of" and $`\implies` as "implies", and writes the successor of $`n` as $`n{+}{+}`, C's increment operator, because $`n + 1` would use addition before the book has defined it.
+Tao's companion writes `n++` in its Lean too, so `n++` there means `succ n` here.
 
-$$`0 \in \mathbb{N} \qquad\qquad n \in \mathbb{N} \implies n{+}{+} \in \mathbb{N}`
-
-Tao writes the successor of $`n` as $`n{+}{+}`, the increment operator from C, because $`n + 1` would use addition before the book has defined it.
-The companion's Lean code uses the same notation, so `n++` there means `succ n` here.
+:::blob peanoSymbols
 :::
 
 # Addition
@@ -138,18 +146,14 @@ theorem zero_add (n : MyNat) : zero + n = n := by
 Lean calls the first kind of equality definitional, because both sides compute to the same term.
 The second kind needs a proof and is called propositional.
 
-:::bridge "In a book"
-A book writes a recursive definition as one equation for each case, with $`:=` read "is defined as", the same symbol Lean uses:
+A book defines addition the same way, one equation per case, with $`:=` read "is defined as", the symbol Lean uses.
+It gives the type of addition as a pair going in, $`\mathbb{N} \times \mathbb{N}`, where Lean takes the two numbers one at a time.
 
-$$`\begin{aligned} n + 0 &:= n \\ n + (m{+}{+}) &:= (n + m){+}{+} \end{aligned}`
-
-A book gives the type of addition as $`+ : \mathbb{N} \times \mathbb{N} \to \mathbb{N}`, read "plus takes a pair of natural numbers to a natural number", where $`\times` builds pairs.
-Lean's `MyNat → MyNat → MyNat` takes the same two numbers one at a time.
-
-Definition 2.2.1 recurses on the first argument instead: $`0 + m := m` and $`(n{+}{+}) + m := (n + m){+}{+}`.
-That swaps which fact is free.
-In the book $`0 + m = m` holds by definition, and $`n + 0 = n` is Lemma 2.2.2, proved by induction.
+:::blob addSymbols
 :::
+
+Tao's Definition 2.2.1 recurses on the first argument instead, with $`0 + m := m` and $`(n{+}{+}) + m := (n + m){+}{+}`, which swaps which fact is free.
+In the book $`0 + m = m` holds by definition, and $`n + 0 = n` is Lemma 2.2.2, proved by induction.
 
 # Checking the statement
 %%%
@@ -168,13 +172,10 @@ Lean has checked the proof, but only a reader can check that the theorem states 
 zero_add : ∀ (n : MyNat), zero + n = n
 ```
 
-:::bridge "In a book"
-The same statement in a book's notation, with $`\forall` read "for all":
-
-$$`\forall n \in \mathbb{N},\ 0 + n = n`
-
-Lean writes `(n : MyNat)`, "`n` has type `MyNat`", where the book writes $`n \in \mathbb{N}`, "$`n` is an element of $`\mathbb{N}`".
+A book writes the same statement with $`\forall`, read "for all", and with $`n \in \mathbb{N}` where Lean writes `(n : MyNat)`.
 Types and sets differ underneath, but when reading a statement you can treat the two alike.
+
+:::blob zeroAddSymbols
 :::
 
 `#print axioms` lists what the proof depends on:

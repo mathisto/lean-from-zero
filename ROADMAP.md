@@ -29,11 +29,10 @@ Done as drafts for Matt's approval: λ0.1 introduces the successor before `succ`
 
 ## Now: the bridge to mathematics (Matt, 2026-12-10)
 
-Lean is the reader's way into mathematical notation, not a shield from it. A `bridge` block ("In a book") sets the same idea in the book's notation with KaTeX and reads each symbol aloud.
-- [x] Prototype on λ0.1: Peano's first two axioms (ℕ, ∈, ⟹, n++), addition as a definition (:=, and why Tao's recursion on the first argument swaps which fact is free), and `zero_add` as ∀n ∈ ℕ (types against sets). Drafts for Matt.
-- [ ] Matt picks the form: inline block (prototype), margin notes at wide screens, or plain paragraphs.
-- [x] Symbol tables (Lean | read aloud | in a book), from a table in chat Matt loved (2026-12-11): `symbolTable` in `Path.lean`, first used on τ2.1 Axioms 2.1 and 2.2. Candidate to replace the bridge blocks; Matt to say
-- [ ] Then: bridges through λ0.0 (∀, ∃, ¬, ∧, →, ↦, ⊢); a symbol line on glossary cards; a symbol table on the glossary page.
+Lean is the reader's way into mathematical notation, not a shield from it.
+- [x] Form, decided 2026-12-11: symbol tables (Lean | Read aloud | Math), `symbolTable` in `Path.lean`, with the connections in plain prose around them. Matt rejected the "In a book" boxes; the `bridge` directive is gone. On phones each row stacks: Lean, then math, then the reading.
+- [x] Tables on λ0.0 (the logic symbols), λ0.1 (Peano's first two axioms, addition, `zero_add`), τ2.1 (Axioms 2.1 and 2.2). Drafts for Matt.
+- [ ] Every new idea that has book notation gets a row; a symbol line on glossary cards; one combined symbol table on the glossary page.
 
 ## Ideas, in order (proposed 2026-12-10)
 

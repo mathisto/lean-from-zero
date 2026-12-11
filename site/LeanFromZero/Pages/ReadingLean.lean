@@ -5,6 +5,16 @@ import LeanFromZero.Path
 open Verso Genre Blog
 open LeanFromZero
 
+def logicSymbols := symbolTable [
+  ("P → Q", "if P then Q", "P \\implies Q"),
+  ("P ∧ Q", "P and Q", "P \\land Q"),
+  ("P ∨ Q", "P or Q", "P \\lor Q"),
+  ("¬P", "not P", "\\neg P"),
+  ("P ↔ Q", "P if and only if Q", "P \\iff Q"),
+  ("∀ n, P n", "for every n, P n", "\\forall n,\\ P(n)"),
+  ("∃ n, P n", "there is an n with P n", "\\exists n,\\ P(n)"),
+  ("f n", "f applied to n", "f(n)")]
+
 #doc (Page) "λ0.0 Reading Lean" =>
 
 Lean is a programming language in which a proof is also a program.
@@ -229,6 +239,12 @@ The right-hand column is what to type in the editor; Lean replaces it with the s
 A quantifier reaches as far right as it can: `∀ n, P → Q` means `∀ n, (P → Q)`.
 `¬P` is defined as `P → False`.
 The order of quantifiers is the first thing to check in a statement; λ0.1 has an exercise on it.
+
+Mathematics books use nearly the same symbols.
+Two differ: a book writes if-then as a double arrow, $`\implies`, and applies a function with parentheses, $`f(n)`, where Lean leaves a space.
+
+:::blob logicSymbols
+:::
 
 # Hypotheses are arguments
 %%%
