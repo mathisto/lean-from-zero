@@ -284,3 +284,26 @@ Lean's `injection` tactic uses the fact that every constructor of an `inductive`
 """
 see = "peano-axioms/#axiom-2-4"
 asked = "2026-12-11"
+
+[proposition]
+term = "proposition"
+match = ["propositions", "proposition"]
+body = """
+A statement that is either true or false, such as `2 + 2 = 4` or `3 ≠ 0`. \
+Lean's type of propositions is `Prop`, so `P : Prop` reads "`P` is a proposition". \
+A property of numbers, such as being even, has type `ℕ → Prop`: give it a number and it gives back a proposition about that number. \
+A proof of a proposition is a value of that type.
+"""
+see = "reading-lean/#every-term-has-a-type"
+asked = "2026-12-11"
+
+[hypothesis]
+term = "hypothesis"
+match = ["hypotheses", "hypothesis"]
+body = """
+Something a theorem assumes in order to prove its conclusion: in "if n ≠ 0 then 0 < n", the hypothesis is `n ≠ 0`. \
+In Lean a hypothesis is an argument, a proof the caller has to supply, and its name usually starts with `h`, as in `hbase` and `hind`. \
+Inside a proof, the hypotheses are listed above the goal.
+"""
+see = "reading-lean/#hypotheses-are-arguments"
+asked = "2026-12-11"
