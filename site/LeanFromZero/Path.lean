@@ -76,4 +76,9 @@ block_component +directive reveal (label : String) where
   toHtml _id _ _ goB contents := do
     pure html%{<details class="dv-project-peek"><summary>{chevron}{label}</summary><div class="peek-body">{← contents.mapM goB}</div></details>}
 
+/-- A bridge from Lean to mathematics: the same idea in the notation a book uses, with each symbol read aloud. -/
+block_component +directive bridge (title : String) where
+  toHtml _id _ _ goB contents := do
+    pure html%{<aside class="bridge"><h3>{title}</h3>{← contents.mapM goB}</aside>}
+
 end LeanFromZero

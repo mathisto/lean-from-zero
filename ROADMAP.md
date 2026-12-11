@@ -17,6 +17,13 @@
 
 Done as drafts for Matt's approval: λ0.1 introduces the successor before `succ` and explains each name at first use; every λ0.0 section now opens with a lead that introduces its idea and keywords before the code. λ0.0 also now writes τ2.1 and λ0.1 instead of "Section 2.1" and "0.1".
 
+## Now: the bridge to mathematics (Matt, 2026-12-10)
+
+Lean is the reader's way into mathematical notation, not a shield from it. A `bridge` block ("In a book") sets the same idea in the book's notation with KaTeX and reads each symbol aloud.
+- [x] Prototype on λ0.1: Peano's first two axioms (ℕ, ∈, ⟹, n++), addition as a definition (:=, and why Tao's recursion on the first argument swaps which fact is free), and `zero_add` as ∀n ∈ ℕ (types against sets). Drafts for Matt.
+- [ ] Matt picks the form: inline block (prototype), margin notes at wide screens, or plain paragraphs.
+- [ ] Then: bridges through λ0.0 (∀, ∃, ¬, ∧, →, ↦, ⊢); a symbol line on glossary cards; a symbol table on the glossary page.
+
 ## Ideas, in order (proposed 2026-12-10)
 
 1. A glossary page, `/glossary/`, listing every entry; cards link to it, and Matt reviews entries there.

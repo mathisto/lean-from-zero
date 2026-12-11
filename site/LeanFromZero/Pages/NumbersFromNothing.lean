@@ -52,6 +52,16 @@ There is no numeral `2` for `MyNat` yet; Lean only knows what this definition te
 A `MyNat` is either `zero` or `succ n` for some `MyNat` `n`, and Lean allows no other values.
 Induction follows from that: to prove a statement about every `MyNat`, prove it for `zero`, then prove that it carries from any `n` to `succ n`.
 
+:::bridge "In a book"
+τ2.1 states the same two rules as axioms.
+$`\mathbb{N}` is the set of natural numbers, $`\in` reads "is an element of", and $`\implies` reads "implies":
+
+$$`0 \in \mathbb{N} \qquad\qquad n \in \mathbb{N} \implies n{+}{+} \in \mathbb{N}`
+
+Tao writes the successor of $`n` as $`n{+}{+}`, the increment operator from C, because $`n + 1` would use addition before the book has defined it.
+The companion's Lean code uses the same notation, so `n++` there means `succ n` here.
+:::
+
 # Addition
 %%%
 htmlId := "addition"
@@ -120,6 +130,16 @@ theorem zero_add (n : MyNat) : zero + n = n := by
 Lean calls the first kind of equality definitional, because both sides compute to the same term.
 The second kind needs a proof and is called propositional.
 
+:::bridge "In a book"
+A book writes a recursive definition as one equation for each case, with $`:=` read "is defined as", the same symbol Lean uses:
+
+$$`\begin{aligned} n + 0 &:= n \\ n + (m{+}{+}) &:= (n + m){+}{+} \end{aligned}`
+
+Definition 2.2.1 recurses on the first argument instead: $`0 + m := m` and $`(n{+}{+}) + m := (n + m){+}{+}`.
+That swaps which fact is free.
+In the book $`0 + m = m` holds by definition, and $`n + 0 = n` is Lemma 2.2.2, proved by induction.
+:::
+
 # Checking the statement
 %%%
 htmlId := "checking-the-statement"
@@ -136,6 +156,15 @@ Lean has checked the proof, but only a reader can check that the theorem states 
 ```leanOutput checkIt
 zero_add : ∀ (n : MyNat), zero + n = n
 ```
+
+:::bridge "In a book"
+The same statement in a book's notation, with $`\forall` read "for all":
+
+$$`\forall n \in \mathbb{N},\ 0 + n = n`
+
+Lean writes `(n : MyNat)`, "`n` has type `MyNat`", where the book writes $`n \in \mathbb{N}`, "$`n` is an element of $`\mathbb{N}`".
+Types and sets differ underneath, but when reading a statement you can treat the two alike.
+:::
 
 `#print axioms` lists what the proof depends on:
 
