@@ -8,6 +8,8 @@ def ax1Symbols := symbolTable [("0 : Nat", "0 has type Nat", "0 \\in \\mathbb{N}
   ("x := e", "x is defined as e", "x := e")]
 def ax3Symbols := symbolTable [("n++ ≠ 0", "the successor of n is not zero", "n{+}{+} \\neq 0"),
   ("∀ (n : Nat), n++ ≠ 0", "no natural number has zero as its successor", "\\forall n \\in \\mathbb{N},\\ n{+}{+} \\neq 0")]
+def ax4Symbols := symbolTable [("n ≠ m → n++ ≠ m++", "if n and m differ, so do their successors", "n \\neq m \\implies n{+}{+} \\neq m{+}{+}"),
+  ("n++ = m++ → n = m", "if the successors are equal, so are n and m", "n{+}{+} = m{+}{+} \\implies n = m")]
 def ax2Symbols := symbolTable [("n++ : Nat", "the successor of n has type Nat", "n{+}{+} \\in \\mathbb{N}"),
   ("Nat → Nat", "a function from Nat to Nat", "\\mathbb{N} \\to \\mathbb{N}")]
 
@@ -103,6 +105,21 @@ Chapter2.Nat.succ_ne : ∀ (n : Chapter2.Nat), n++ ≠ 0
 %%%
 htmlId := "axiom-2-4"
 %%%
+
+Different natural numbers have different successors: if `n` and `m` are not equal, neither are `n++` and `m++`.
+The arrow between the two halves reads "implies", the if-then of λ0.0, so the statement is "for all `n` and `m`, if `n ≠ m` then `n++ ≠ m++`".
+
+Axiom 2.3 stops counting from wrapping back to zero, and this one stops it from getting stuck.
+A system 0, 1, 2, 3, 4, 4, 4, …, where the successor of 4 is 4 again, obeys the first three axioms, since no successor is zero.
+But there 3 and 4 differ and share the successor 4, which Axiom 2.4 rules out.
+
+The companion states the same fact a second way, as `Nat.succ_cancel`: if `n++ = m++`, then `n = m`.
+The two say the same thing turned around, as "if it rains, the street is wet" says the same as "if the street is dry, it didn't rain".
+Lean proves both from the constructors again: `succ n` and `succ m` are equal only when `n` and `m` are equal.
+A function that never sends two different inputs to the same output is called injective, and the successor is one.
+
+:::blob ax4Symbols
+:::
 
 ```lean peano (name := ax4)
 #check @Chapter2.Nat.succ_ne_succ

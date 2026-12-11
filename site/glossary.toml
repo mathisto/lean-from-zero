@@ -272,3 +272,15 @@ When `∀` and `∃` are mixed, their order changes the meaning.
 """
 see = "numbers-from-nothing/#quantifier-order"
 asked = "2026-12-11"
+
+[injective]
+term = "injective"
+match = ["injective", "injection", "one-to-one"]
+body = """
+A function is injective when different inputs always give different outputs, so no output comes from two inputs. \
+The successor is injective: that is Axiom 2.4, `n ≠ m → n++ ≠ m++`. \
+Squaring an integer is not, since 2 and −2 both give 4. \
+Lean's `injection` tactic uses the fact that every constructor of an `inductive` type is injective.
+"""
+see = "peano-axioms/#axiom-2-4"
+asked = "2026-12-11"
