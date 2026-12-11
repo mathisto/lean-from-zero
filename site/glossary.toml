@@ -211,3 +211,16 @@ Folding a Peano numeral, with `x` in place of `zero` and `f` in place of each `s
 """
 see = "numbers-from-nothing/#the-definition"
 asked = "2026-12-10"
+
+[grammar]
+term = "grammar (BNF)"
+match = ["Backus–Naur form", "BNF", "grammar"]
+body = """
+A set of rules for building every sentence of a language, one alternative per rule. \
+BNF (Backus–Naur form) is the notation parser generators such as Bison read: `n ::= zero | succ n` says a number is `zero` or `succ` applied to a number. \
+An inductive type is a grammar for its values, with one constructor per alternative. \
+A grammar describes flat text that a parser must turn into trees, while an inductive type describes the trees themselves, so nothing needs parsing. \
+Functions written with `match` follow the grammar, one case per rule.
+"""
+see = "numbers-from-nothing/#the-definition"
+asked = "2026-12-10"

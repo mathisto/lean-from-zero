@@ -50,6 +50,8 @@ Writing a number as so many successors of zero is called a Peano numeral: two ta
 λ-calculus has a cousin, the Church numeral, which writes two as a function that applies another function twice.
 There is no numeral `2` for `MyNat` yet; Lean only knows what this definition tells it.
 A `MyNat` is either `zero` or `succ n` for some `MyNat` `n`, and Lean allows no other values.
+If you have written a grammar for a parser, the shape is familiar.
+In BNF, the notation grammars are written in, the whole definition is one line, `n ::= zero | succ n`: a number is `zero`, or `succ` applied to a number.
 Induction follows from that: to prove a statement about every `MyNat`, prove it for `zero`, then prove that it carries from any `n` to `succ n`.
 
 :::bridge "In a book"
