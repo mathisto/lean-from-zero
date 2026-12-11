@@ -19,7 +19,7 @@ def path : List Leg := [
   ⟨"Prelude", [⟨"λ0.0", "Reading Lean", some "reading-lean"⟩,
     ⟨"λ0.1", "Numbers from nothing", some "numbers-from-nothing"⟩]⟩,
   ⟨"Chapter 2: The natural numbers", [
-    ⟨"τ2.1", "The Peano axioms", none⟩, ⟨"τ2.2", "Addition", none⟩,
+    ⟨"τ2.1", "The Peano axioms", some "peano-axioms"⟩, ⟨"τ2.2", "Addition", none⟩,
     ⟨"τ2.3", "Multiplication", none⟩]⟩,
   ⟨"Chapter 3: Set theory", [
     ⟨"τ3.1", "Fundamentals", none⟩, ⟨"τ3.2", "Russell's paradox", none⟩,
@@ -60,6 +60,18 @@ def stopHtml (s : Stop) : Html :=
   match s.slug with
   | some slug => html%{<li class="stop"><a href={slug ++ "/"}>{markHtml s.mark}<span class="name">{s.title}</span></a></li>}
   | none => html%{<li class="stop companion"><a href={tauHref s.mark}>{markHtml s.mark}<span class="name">{s.title}</span></a></li>}
+
+/-- The stop after the page marked `mark`, in reading order. -/
+def nextStop (mark : String) : Option Stop :=
+  match (path.flatMap (·.stops)).dropWhile (·.mark != mark) with
+  | _ :: s :: _ => some s
+  | _ => none
+
+/-- The foot of every marked page: the next stop on the path, ours when we have it. -/
+def nextHtml (mark : String) : Html :=
+  match nextStop mark with
+  | some s => html%{<nav class="next" aria-labelledby="next-label"><h2 id="next-label">{"Next"}</h2><ol class="stops">{stopHtml s}</ol></nav>}
+  | none => .empty
 
 def legHtml (leg : Leg) : Html :=
   let stops := Html.seq (leg.stops.toArray.map stopHtml)

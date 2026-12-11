@@ -47,13 +47,14 @@ def primary : Template := do
 
 def page : Template := do
   let (mark, name) := splitMark (← param (α := String) "title")
-  let markPart := match mark with
-    | some m => markHtml m
-    | none => .empty
+  let (markPart, next) := match mark with
+    | some m => (markHtml m, nextHtml m)
+    | none => (.empty, .empty)
   return html%{
     <article class="dv-article">
       <header class="dv-article-head">{markPart}<h1>{name}</h1></header>
       {← param "content"}
+      {next}
     </article>
   }
 
@@ -63,5 +64,6 @@ def lfz : Site := site LeanFromZero.Pages.Front /
   static "static" ← "static"
   "reading-lean" LeanFromZero.Pages.ReadingLean
   "numbers-from-nothing" LeanFromZero.Pages.NumbersFromNothing
+  "peano-axioms" LeanFromZero.Pages.PeanoAxioms
 
 def main := blogMain theme lfz

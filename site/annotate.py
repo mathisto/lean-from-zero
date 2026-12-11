@@ -7,7 +7,7 @@ _out/tau/, then, in the prose of every page, Tao's and ours:
     prose to the declaration it labels, with a hover card showing its statement;
   - links the first mention of each glossary term (glossary.toml) to where the
     site teaches it, with the definition on hover;
-  - links each τ mark ("τ2.1") in our prose to that section's page;
+  - links each τ mark ("τ2.1") in our prose to our page for the section, or to Tao's if we have none yet;
   - on Tao's pages, adds the τ mark and a credit line to the title and loads our skin.
 Tao's own text and code are never edited; everything added is a link, a card
 template or a stylesheet. Stdlib only.
@@ -149,6 +149,9 @@ def link_text(t, ctx, used, own):
                 f'data-tip="ref-{slug(k)}">{m.group(0)}</a>')
 
     def sec(m):
+        ours = ctx.get("ours", {}).get(f"{m.group(1)}.{m.group(2)}")
+        if ours:  # our page for the section, which links on to Tao's
+            return m.group(0) if ours == ctx.get("self") else f'<a class="tau-ref" href="{ours}">{m.group(0)}</a>'
         href = f"Analysis/Section_{m.group(1)}_{m.group(2)}/"
         if href not in ctx["sections"]:
             return m.group(0)
@@ -268,9 +271,14 @@ def main():
 
     # Our pages: base href is the site root.
     ours = [p for p in OUT.rglob("index.html") if not p.relative_to(OUT).parts[0].startswith(("tau", "-", "static"))]
+    # τ sections with a page of ours, from the path on the front page: {"2.1": "peano-axioms/"}.
+    front = (OUT / "index.html").read_text(encoding="utf-8")
+    our_secs = {f"{a}.{b}": href for href, a, b in re.findall(
+        r'<li class="stop"><a href="([^"]+)"><span class="mark"><span class="sigil">τ</span>(\d+)\.(\d+)<', front)}
     for p in ours:
         h = p.read_text(encoding="utf-8")
-        tctx = ctx | {"to_tau": "tau/", "to_root": ""}
+        tctx = ctx | {"to_tau": "tau/", "to_root": "", "ours": our_secs,
+                      "self": p.relative_to(OUT).parent.as_posix() + "/"}
         h, used = wrap_prose(h, tctx, our_blocks)
         h = h.replace("</head>", '<script src="static/hovers.js" defer="defer"></script></head>', 1)
         h = h.replace("</body>", f'<div hidden="hidden">{templates(used, tctx)}</div></body>', 1)
@@ -298,6 +306,11 @@ def selftest():
     assert out.count('href="tau/Analysis/Section_2_1/"') == 1, out  # not the heading, not code; τ9.9 has no page
     assert out.count('class="gloss"') == 1 and 'href="x/"' in out   # first mention only
     assert 'href="tau/Analysis/S/#X"' in out                        # a label cited in our list
+    mine = ctx | {"to_tau": "tau/", "to_root": "", "ours": {"2.1": "peano-axioms/"}}
+    out, _ = wrap_prose("<article><p>See τ2.1.</p></article>", mine | {"self": "x/"}, our_blocks)
+    assert 'href="peano-axioms/"' in out, out                       # our page for the section wins
+    out, _ = wrap_prose("<article><p>See τ2.1.</p></article>", mine | {"self": "peano-axioms/"}, our_blocks)
+    assert "<a " not in out, out                                    # no link to the page itself
     g["proof"] = {"term": "proof", "match": ["proof"], "body": "A `term` whose type is an inductive type.", "see": "y/"}
     tpl = templates({("gloss", "proof")}, ctx)
     assert "<code>term</code>" in tpl and 'data-tip="gloss-inductive-type"' in tpl, tpl  # code, and a nested term

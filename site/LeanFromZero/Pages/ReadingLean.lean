@@ -421,5 +421,3 @@ Chapter2.Nat.eq_recurse : ∀ (f : Chapter2.Nat → Chapter2.Nat → Chapter2.Na
 Take a function `f` of two numbers, a starting value `c`, and a sequence `a`.
 Then `a` starts at `c` and steps by `f`, meaning `a 0 = c` and `a (n++) = f n (a n)` for every `n`, exactly when `a` is the sequence `recurse f c` that τ2.1 defines.
 So the recursive definition describes one sequence and only one.
-
-Next, [λ0.1 Numbers from nothing](numbers-from-nothing/) builds the natural numbers from scratch and proves a few facts about addition.

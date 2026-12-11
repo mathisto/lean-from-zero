@@ -232,11 +232,3 @@ theorem not_b : ¬ B := by
 
 When a statement mixes `∀` and `∃`, read their order before anything else.
 :::
-
-# Next
-%%%
-htmlId := "next"
-%%%
-
-
-τ2.1 builds these numbers from Peano's axioms, with Tao's own `Nat` defined the same way as `MyNat`.

@@ -22,7 +22,7 @@ cite { font-style: normal; }
 .site-foot a { color: var(--dv-secondary); }
 
 /* Reading column: Verso wraps each heading's content in a section. */
-.dv-article > section { display: grid; gap: var(--dv-space-4); }
+.dv-article section { display: grid; gap: var(--dv-space-4); min-width: 0; }
 .dv-article p { margin: 0; max-inline-size: var(--dv-reading-measure); text-wrap: pretty; }
 
 /* The τ and λ marks: section signs for Tao's book and our Lean prelude, set in the heading face. The sigil is identity, so Signal. */
@@ -75,3 +75,7 @@ pre.lean-output.error { border-color: color-mix(in srgb, var(--dv-danger) 60%, v
 .bridge .katex { font-size: 1.12em; white-space: nowrap; }
 .bridge .katex-display { margin: var(--dv-space-3) 0; text-align: left; overflow-x: auto; overflow-y: hidden; }
 .bridge .katex-display > .katex { text-align: left; }
+
+/* The next stop on the path, at the foot of every marked page. */
+.next { margin-block-start: var(--dv-space-7); }
+.next h2 { font-size: 17px; color: var(--dv-secondary); }
