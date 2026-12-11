@@ -196,6 +196,10 @@ htmlId := "quantifier-order"
 %%%
 
 
+Two symbols, called quantifiers, say how many values a statement is about.
+`∀` is an upside-down A, read "for all", and `∃` is a backwards E, read "there exists".
+Each one names a variable, and the rest of the statement, after the comma, is about that variable.
+`Prop` is the type of statements, so `A` and `B` below are statements, each true or false.
 `A` and `B` use the same symbols in a different order.
 Translate each into English before opening the answer.
 

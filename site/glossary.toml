@@ -260,3 +260,15 @@ Named after the logician Haskell Curry; Lean, Haskell and λ-calculus all work t
 """
 see = "numbers-from-nothing/#addition"
 asked = "2026-12-10"
+
+[quantifier]
+term = "quantifier"
+match = ["quantifiers", "quantifier"]
+body = """
+A symbol that says how many values a statement is about. \
+`∀` (an upside-down A, "for all") claims something of every value; `∃` (a backwards E, "there exists") claims it of at least one. \
+Each names a variable for the rest of the statement: `∀ n : MyNat, n + zero = n` reads "for every `MyNat` `n`, `n + zero = n`". \
+When `∀` and `∃` are mixed, their order changes the meaning.
+"""
+see = "numbers-from-nothing/#quantifier-order"
+asked = "2026-12-11"
