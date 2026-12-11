@@ -1,5 +1,12 @@
 # Roadmap
 
+## Direction (Matt, 2026-12-10)
+
+The site is becoming our own journey of building numbers from nothing, learning mathematics, its notation and Lean at the same time; Tao's companion is the road we walk, credited, rather than the thing we reproduce. The three threads help each other: Lean makes the notation checkable, the notation makes the Lean readable, and both carry the math.
+- [x] Matt's raw dictation is kept in `transcripts/YYYY-MM-DD.md` (gitignored: never published, tenet 5), the source for journal entries and page drafts
+- [ ] Where transcripts live durably: they exist only on this Mac today; a private remote (not marge, which Eli can read) would keep them across machines
+- [ ] When Matt is ready, fold this direction into `AGENTS.md` (the intro and tenets 3 and 4) and the front-page intro
+
 ## Now: template and first example page
 
 - [x] Repo, tenets (`AGENTS.md`), public on GitHub

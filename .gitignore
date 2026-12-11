@@ -2,3 +2,6 @@
 .lake/
 /site/_out/
 node_modules/
+
+# Matt's raw dictation: source for drafts, never published (tenet 5)
+/transcripts/

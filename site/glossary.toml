@@ -224,3 +224,16 @@ Functions written with `match` follow the grammar, one case per rule.
 """
 see = "numbers-from-nothing/#the-definition"
 asked = "2026-12-10"
+
+[lambda-calculus]
+term = "λ-calculus"
+match = ["λ-calculus", "lambda calculus", "λ-calculus's"]
+body = """
+A model of computation made of functions and nothing else, invented by Alonzo Church in the 1930s. \
+It has three kinds of term: a variable, a function such as `fun x => x + 1` (in Church's notation λx. x + 1), and a function applied to an argument. \
+Computing means substituting the argument into the body of the function, over and over, until nothing is left to substitute. \
+Numbers, true and false, and pairs can all be written as functions: the Church numeral two is `fun f x => f (f x)`. \
+Lean is a typed descendant: it still accepts `λ` in place of `fun`, and the site marks its Lean prelude λ for that reason.
+"""
+see = "numbers-from-nothing/#the-definition"
+asked = "2026-12-10"
