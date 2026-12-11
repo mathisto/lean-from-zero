@@ -6,6 +6,8 @@ open LeanFromZero
 
 def ax1Symbols := symbolTable [("0 : Nat", "0 has type Nat", "0 \\in \\mathbb{N}"),
   ("x := e", "x is defined as e", "x := e")]
+def ax3Symbols := symbolTable [("n++ ≠ 0", "the successor of n is not zero", "n{+}{+} \\neq 0"),
+  ("∀ (n : Nat), n++ ≠ 0", "no natural number has zero as its successor", "\\forall n \\in \\mathbb{N},\\ n{+}{+} \\neq 0")]
 def ax2Symbols := symbolTable [("n++ : Nat", "the successor of n has type Nat", "n{+}{+} \\in \\mathbb{N}"),
   ("Nat → Nat", "a function from Nat to Nat", "\\mathbb{N} \\to \\mathbb{N}")]
 
@@ -76,6 +78,18 @@ fun n => n++ : Chapter2.Nat → Chapter2.Nat
 %%%
 htmlId := "axiom-2-3"
 %%%
+
+Zero is not the successor of any natural number: counting up never brings you back to zero.
+To get zero by adding one you would have to start from −1, and there is no −1 among the natural numbers.
+The companion states the axiom as a `theorem`, a named statement with its proof, and `≠` reads "is not equal to".
+
+Without this axiom the numbers could wrap around like a clock: 0, 1, 2, 3, and then back to 0.
+That system obeys Axioms 2.1 and 2.2, since it starts at zero and every number has a successor, so the book needs Axiom 2.3 to rule it out.
+In Lean it needs no assumption: `zero` and `succ` are different constructors of an `inductive` type, and Lean knows that values built with different constructors are never equal.
+The proof says exactly that, with `injection`.
+
+:::blob ax3Symbols
+:::
 
 ```lean peano (name := ax3)
 #check @Chapter2.Nat.succ_ne
