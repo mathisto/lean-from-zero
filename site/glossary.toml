@@ -248,3 +248,15 @@ Parser generators such as Bison read grammars written in a form of it.
 """
 see = "numbers-from-nothing/#the-definition"
 asked = "2026-12-10"
+
+[currying]
+term = "currying"
+match = ["currying", "curried"]
+body = """
+Taking a function's arguments one at a time. \
+`add : MyNat → MyNat → MyNat` means `MyNat → (MyNat → MyNat)`: give `add` one number and it returns a function waiting for the second. \
+A book usually writes the same function as taking a pair, ℕ × ℕ → ℕ; the two forms carry the same information. \
+Named after the logician Haskell Curry; Lean, Haskell and λ-calculus all work this way, since in λ-calculus every function takes exactly one argument.
+"""
+see = "numbers-from-nothing/#addition"
+asked = "2026-12-10"

@@ -32,6 +32,7 @@ inductive MyNat where
 
 `zero` is the starting point.
 `succ` is the step: it takes a `MyNat` `n` and gives back its successor, `succ n`.
+The arrow is how Lean writes the type of a function: `MyNat → MyNat` takes a `MyNat` and gives back a `MyNat`.
 Lean's own `Nat` and Tao's companion both shorten successor to `succ`, so you will meet the same name in τ2.1.
 The last line, `deriving Repr`, has Lean write the code that prints a `MyNat`, so `#eval` can show one.
 Here is two, the successor of the successor of zero:
@@ -71,6 +72,11 @@ htmlId := "addition"
 
 
 `open MyNat` lets us write `zero` and `succ` instead of `MyNat.zero` and `MyNat.succ`.
+`def` defines a function, here `add`, and after the colon comes its type.
+`MyNat → MyNat → MyNat` takes two `MyNat`s and gives back one.
+The arrow groups to the right, so the type is `MyNat → (MyNat → MyNat)`: `add` takes one number and returns a function that waits for the other.
+Taking arguments one at a time like this is called currying, after the logician Haskell Curry.
+Under the type, each line that starts with `|` handles one shape the two inputs can have, the way `inductive` gave one line to each way of building a `MyNat`.
 
 ```lean nat
 open MyNat
@@ -136,6 +142,9 @@ The second kind needs a proof and is called propositional.
 A book writes a recursive definition as one equation for each case, with $`:=` read "is defined as", the same symbol Lean uses:
 
 $$`\begin{aligned} n + 0 &:= n \\ n + (m{+}{+}) &:= (n + m){+}{+} \end{aligned}`
+
+A book gives the type of addition as $`+ : \mathbb{N} \times \mathbb{N} \to \mathbb{N}`, read "plus takes a pair of natural numbers to a natural number", where $`\times` builds pairs.
+Lean's `MyNat → MyNat → MyNat` takes the same two numbers one at a time.
 
 Definition 2.2.1 recurses on the first argument instead: $`0 + m := m` and $`(n{+}{+}) + m := (n + m){+}{+}`.
 That swaps which fact is free.
