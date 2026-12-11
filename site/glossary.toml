@@ -213,11 +213,10 @@ see = "numbers-from-nothing/#the-definition"
 asked = "2026-12-10"
 
 [grammar]
-term = "grammar (BNF)"
-match = ["Backus–Naur form", "BNF", "grammar"]
+term = "grammar"
+match = ["grammar", "grammars"]
 body = """
-A set of rules for building every sentence of a language, one alternative per rule. \
-BNF (Backus–Naur form) is the notation parser generators such as Bison read: `n ::= zero | succ n` says a number is `zero` or `succ` applied to a number. \
+A set of rules for building every sentence of a language, one alternative per rule; grammars are usually written in BNF. \
 An inductive type is a grammar for its values, with one constructor per alternative. \
 A grammar describes flat text that a parser must turn into trees, while an inductive type describes the trees themselves, so nothing needs parsing. \
 Functions written with `match` follow the grammar, one case per rule.
@@ -234,6 +233,18 @@ It has three kinds of term: a variable, a function such as `fun x => x + 1` (in 
 Computing means substituting the argument into the body of the function, over and over, until nothing is left to substitute. \
 Numbers, true and false, and pairs can all be written as functions: the Church numeral two is `fun f x => f (f x)`. \
 Lean is a typed descendant: it still accepts `λ` in place of `fun`, and the site marks its Lean prelude λ for that reason.
+"""
+see = "numbers-from-nothing/#the-definition"
+asked = "2026-12-10"
+
+[bnf]
+term = "BNF"
+match = ["Backus–Naur form", "BNF"]
+body = """
+Backus–Naur form, the notation for writing a grammar, named for John Backus and Peter Naur, who used it to define the ALGOL 60 programming language. \
+Each rule names a piece of the language, then `::=`, then its alternatives separated by `|`. \
+`n ::= zero | succ n` says a number is `zero` or `succ` applied to a number, the same as the `inductive` definition of `MyNat`. \
+Parser generators such as Bison read grammars written in a form of it.
 """
 see = "numbers-from-nothing/#the-definition"
 asked = "2026-12-10"
