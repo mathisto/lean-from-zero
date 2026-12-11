@@ -6,6 +6,7 @@ The site is becoming our own journey of building numbers from nothing, learning 
 - [x] Matt's raw dictation is kept in `transcripts/YYYY-MM-DD.md` (gitignored: never published, tenet 5), the source for journal entries and page drafts
 - [ ] Where transcripts live durably: they exist only on this Mac today; a private remote (not marge, which Eli can read) would keep them across machines
 - [x] Our τ2.1 page (`/peano-axioms/`), 2026-12-11: intro, a link to Tao's text, and the five axioms as the companion states them; Matt's readings fill it as he reads. Every marked page now ends with a Next link along the path, and τ marks in our prose go to our page for the section when there is one
+- [x] τ2.1 Axioms 2.1 and 2.2: readings drafted from Matt's, with symbol tables (drafts for approval)
 - [ ] τ2.1: Matt reads each axiom aloud; his readings lead each axiom (tenet 1), then the statement, then the proof
 - [ ] When Matt is ready, fold this direction into `AGENTS.md` (the intro and tenets 3 and 4) and the front-page intro
 
@@ -31,6 +32,7 @@ Done as drafts for Matt's approval: λ0.1 introduces the successor before `succ`
 Lean is the reader's way into mathematical notation, not a shield from it. A `bridge` block ("In a book") sets the same idea in the book's notation with KaTeX and reads each symbol aloud.
 - [x] Prototype on λ0.1: Peano's first two axioms (ℕ, ∈, ⟹, n++), addition as a definition (:=, and why Tao's recursion on the first argument swaps which fact is free), and `zero_add` as ∀n ∈ ℕ (types against sets). Drafts for Matt.
 - [ ] Matt picks the form: inline block (prototype), margin notes at wide screens, or plain paragraphs.
+- [x] Symbol tables (Lean | read aloud | in a book), from a table in chat Matt loved (2026-12-11): `symbolTable` in `Path.lean`, first used on τ2.1 Axioms 2.1 and 2.2. Candidate to replace the bridge blocks; Matt to say
 - [ ] Then: bridges through λ0.0 (∀, ∃, ¬, ∧, →, ↦, ⊢); a symbol line on glossary cards; a symbol table on the glossary page.
 
 ## Ideas, in order (proposed 2026-12-10)

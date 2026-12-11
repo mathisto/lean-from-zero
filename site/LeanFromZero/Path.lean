@@ -93,4 +93,10 @@ block_component +directive bridge (title : String) where
   toHtml _id _ _ goB contents := do
     pure html%{<aside class="bridge"><h3>{title}</h3>{← contents.mapM goB}</aside>}
 
+/-- A symbol table: each row is Lean, how to read it aloud, and the book's notation (TeX, set by KaTeX). -/
+def symbolTable (rows : List (String × String × String)) : Html :=
+  let row := fun (r : String × String × String) =>
+    html%{<tr><td><code>{r.1}</code></td><td>{r.2.1}</td><td><code class="math inline">{r.2.2}</code></td></tr>}
+  html%{<table class="symbols"><thead><tr><th scope="col">{"Lean"}</th><th scope="col">{"Read aloud"}</th><th scope="col">{"In a book"}</th></tr></thead><tbody>{Html.seq (rows.toArray.map row)}</tbody></table>}
+
 end LeanFromZero

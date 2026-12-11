@@ -4,6 +4,11 @@ import LeanFromZero.Path
 open Verso Genre Blog
 open LeanFromZero
 
+def ax1Symbols := symbolTable [("0 : Nat", "0 has type Nat", "0 \\in \\mathbb{N}"),
+  ("x := e", "x is defined as e", "x := e")]
+def ax2Symbols := symbolTable [("n++ : Nat", "the successor of n has type Nat", "n{+}{+} \\in \\mathbb{N}"),
+  ("Nat → Nat", "a function from Nat to Nat", "\\mathbb{N} \\to \\mathbb{N}")]
+
 #doc (Page) "τ2.1 The Peano axioms" =>
 
 λ0.1 built the natural numbers from a starting point and a step.
@@ -29,6 +34,16 @@ Here are the five axioms as the companion states them, in the order the section 
 htmlId := "axiom-2-1"
 %%%
 
+Zero is a natural number.
+In the companion, an `instance` tells Lean that the numeral `0`, written for Tao's `Nat`, means its `zero` constructor; without it, `0` would only mean Lean's own zero.
+Then `#check` asks Lean for the type of `0`, and Lean answers `0 : Chapter2.Nat`.
+The colon reads "has type", and "0 has type `Nat`" is how Lean says what a book writes as 0 ∈ ℕ, "0 is an element of ℕ".
+A type plays the part in Lean that a set plays in the book.
+Don't confuse the colon with `:=`, which reads "is defined as" and appears in the `instance` line.
+
+:::blob ax1Symbols
+:::
+
 ```lean peano (name := ax1)
 #check (0 : Chapter2.Nat)
 ```
@@ -41,6 +56,13 @@ htmlId := "axiom-2-1"
 %%%
 htmlId := "axiom-2-2"
 %%%
+
+If `n` is a natural number, so is its successor.
+The companion gives the successor a book's name, `n++`, as another way to write `succ n`.
+The successor is then a function from natural numbers to natural numbers, with type `Nat → Nat`: give it a natural number and it gives one back.
+
+:::blob ax2Symbols
+:::
 
 ```lean peano (name := ax2)
 #check fun n : Chapter2.Nat ↦ n++
